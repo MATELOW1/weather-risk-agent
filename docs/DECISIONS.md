@@ -1,0 +1,40 @@
+# Decision log
+
+Every design decision, the alternatives considered, and why.
+**Status:** `agreed` = decided together during planning · `made overnight — needs review` = taken autonomously, please review.
+
+## Agreed during planning (2026-12-07)
+
+| # | Decision | Alternatives considered | Reason |
+|---|---|---|---|
+| D1 | LLM: Anthropic Claude (`claude-opus-5-5`), hand-written tool-use loop, no agent framework | OpenAI, Gemini; LangChain / SDK tool runner | Small loop (~80 lines) is fully explainable in the interview |
+| D2 | Run locally first; deploy only if time remains | Deploy-first | Deploy is "preferred, not mandatory" |
+| D3 | Weather data: Open-Meteo (archive for multi-year history; forecast API with `past_days`/`forecast_days` for the last/next 7 days). Hazard data: FEMA National Risk Index (NRI) | Google Weather API (only ~24h history, needs billing), NOAA CDO (station picking, gaps, token), Visual Crossing/OpenWeather (keys, paid history) | Free, key-less, long history, one schema for history & forecast |
+| D4 | 50 hubs (real US metros, fictional company), seeded from `data/hubs.json` into a `hubs` table | 15 hubs; hard-coded map | Meaningful regional rankings; a table can be updated by jobs later |
+| D5 | SQLite holds the dataset (hubs, daily weather, NRI). No cache layer: chat reads history from the DB; last/next 7 days are fetched live (API assumed stable) | Postgres; Redis cache; fetch everything live | Zero setup; data is small (~110k rows); WAL mode gives concurrent readers. Swap to Postgres if we run several server instances |
+| D6 | Chat sessions in an in-memory dict, no timeout (live while the server runs); missing/unknown `session_id` starts a new session | DB-backed sessions; idle TTL | Simplest; TTL is a follow-up task |
+| D7 | Two views: long-term **exposure score** (investment) vs. short-term **recent/forecast events** (operations) | One blended score | They answer different questions; forecast changes daily |
+| D8 | Fixed disruption thresholds + fixed caps -> 0-100; hazard score = weighted inputs; composite = equal-weight mean of 4 hazards (winter, wind/hurricane, flood, heat). All numbers in `config/scoring.toml` | Percentile ranks across hubs; min-max | Absolute and stable: adding a hub doesn't move other hubs' scores (no false alerts); easy to tune |
+| D9 | NRI used through **annualized frequency** (events/yr), not NRI's own risk score; all NRI hazards stored for a raw-data tool | NRI risk score / rating | NRI risk score is driven by county property value (big counties score high), not by how often the hazard happens |
+| D10 | UI: one HTML file + vanilla JS, served by FastAPI; voice later via the browser's Web Speech API | React/Vite; Streamlit | No build toolchain; "UI calls the API" stays obvious |
+| D11 | FastAPI + Pydantic; one set of models for tool schemas, LLM output schema, and HTTP API | Flask; Django | Single source of truth for JSON schemas; auto `/docs` |
+| D12 | Assumptions: the LLM must fill `assumptions` + `confidence` (schema-enforced); tools return a simple `caveats` list that the code collects into a separate `data_caveats` field, shown in the UI as "System data notes (not AI-generated)" | LLM writes everything; code merges caveats into the text | Facts the code knows are deterministic; clear separation of what the AI said vs. what the system says |
+| D13 | Parallel sub-agents in git worktrees after a shared "contracts" step | Sequential build | Speed without merge conflicts (each lane owns its files) |
+| D14 | Tasks tracked in `docs/TASKS.md` + a minimal `docs/board.html` viewer | Trello (no connector), GitHub Projects (no `gh` CLI) | Zero setup |
+| D15 | Code style: as simple and short as possible, commented for a reader | — | The code must be explained in the interview |
+| D16 | Evals: pytest for deterministic code; ~20-case agent eval with per-turn checks (schema, tool+args, grounding, no made-up numbers, assumptions, follow-ups, refusals, tool errors); historical truth from DB, live cases in replay mode by default (`--live` optional) | LLM-as-judge only | Deterministic, repeatable checks; live data can't have fixed answers |
+| D17 | Follow-ups (not tonight): financial-loss model, session TTL, ensemble forecast probabilities | — | User request / future work |
+
+## Made overnight (2026-12-07 night) — needs review
+
+| # | Decision | Alternatives considered | Reason | Status |
+|---|---|---|---|---|
+| N1 | Final answer enforced with **structured outputs** (`output_config.format` = `FinalAnswer` JSON schema, sent together with the tools on every call) instead of a forced `submit_answer` tool | Forced `submit_answer` (planned); prompt-only JSON | Claude Opus 5.5 returns HTTP 400 for forced `tool_choice`. Structured outputs guarantee the shape without forcing; verified with a live call | made overnight — needs review |
+| N2 | NRI fetched from FEMA's public **ArcGIS FeatureServer** (`National_Risk_Index_Counties`) with a point-in-county query, which also gives the county FIPS -> replaces the Census geocoder | NRI CSV download from hazards.fema.gov; Census geocoder for FIPS | The FEMA download site refused connections from this machine; the ArcGIS service works and one call gives county + hazards | made overnight — needs review |
+| N3 | NRI (Dec 2025) renamed riverine flooding `RFLD` -> `IFLD` (inland flooding). Flood score uses heavy-rain days (0.5) + NRI inland flooding (0.25) + NRI coastal flooding (0.25) | Inland flooding only | Coastal flooding matters for the "Miami vs Houston hurricane & flood" question | made overnight — needs review |
+| N4 | NRI caps = national 95th percentile across all 3,232 counties (WNTW 25, HRCN 0.25, IFLD 3.5, CFLD 4.8, HWAV 17.8) | Max of our 50 hubs; national max | Independent of our hub list (keeps scores stable), outliers don't squash everyone else | made overnight — needs review |
+| N5 | Observed-weather caps (days/yr = 100): heavy snow 20, extreme cold 20, damaging gust 10, heavy rain 8, extreme heat 60 | Data-driven caps | Domain guesses; will sanity-check after real ingest and adjust if a hazard saturates | made overnight — needs review |
+| N6 | "Snowfall day" = >= 0.1 cm; "wet day" = >= 1 mm (for descriptive stats like "% of days with snowfall") | > 0 | Gridded model data contains tiny trace amounts that would overcount | made overnight — needs review |
+| N7 | Hub ids are slugs (`denver`, `portland-or`); tools accept id or name, case-insensitive; the two Portlands are named "Portland (ME)" / "Portland (OR)" | Numeric ids | Readable in tool calls and logs | made overnight — needs review |
+| N8 | Score window = full years 2021-2025; 2026 year-to-date is stored too (for "this year" stats) but not scored; averages divide by years that actually have data | Rolling last 5×365 days | Calendar years are easy to explain; partial years would bias averages | made overnight — needs review |
+| N9 | Refusals (`stop_reason == "refusal"`) handled with a polite fallback answer; the API's beta server-side fallback models are not enabled | Enable `fallbacks` beta | Very unlikely for weather questions; keeps the loop simple. Easy to enable later | made overnight — needs review |

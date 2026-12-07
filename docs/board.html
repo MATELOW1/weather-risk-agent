@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!-- Minimal task board: renders docs/TASKS.md ("## Column" headings, "- item" lines) as columns.
+     Serve the repo with `python -m http.server 8001` and open /docs/board.html. -->
+<html>
+<head>
+<meta charset="utf-8">
+<title>Task board</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 20px; background: #f4f5f7; }
+  #board { display: flex; gap: 16px; align-items: flex-start; }
+  .col { background: #ebecf0; border-radius: 8px; padding: 10px; width: 260px; }
+  .col h2 { font-size: 15px; margin: 4px 0 10px; }
+  .card { background: white; border-radius: 6px; padding: 8px; margin-bottom: 8px;
+          box-shadow: 0 1px 2px rgba(0,0,0,.15); font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>Weather Risk Agent — tasks</h1>
+<div id="board">Loading…</div>
+<script>
+async function render() {
+  const text = await (await fetch("TASKS.md", { cache: "no-store" })).text();
+  const board = document.getElementById("board");
+  board.innerHTML = "";
+  let col = null;
+  for (const line of text.split("\n")) {
+    if (line.startsWith("## ")) {                 // new column
+      col = document.createElement("div");
+      col.className = "col";
+      col.innerHTML = "<h2></h2>";
+      col.firstChild.textContent = line.slice(3);
+      board.appendChild(col);
+    } else if (col && line.startsWith("- ")) {   // card in the current column
+      const card = document.createElement("div");
+      card.className = "card";
+      card.textContent = line.slice(2);
+      col.appendChild(card);
+    }
+  }
+}
+render();
+setInterval(render, 10000);  // refresh every 10 s
+</script>
+</body>
+</html>

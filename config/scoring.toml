@@ -1,0 +1,63 @@
+# =============================================================================
+# Scoring configuration — every number in this file is an ASSUMPTION.
+# Change a value here and the scores change; no code edits needed.
+# Methodology: docs/ARCHITECTURE.md ("Scoring").
+# =============================================================================
+
+# Long-term exposure window: full calendar years of observed daily weather.
+start_year = 2021
+end_year = 2025
+
+# -----------------------------------------------------------------------------
+# Disruption thresholds: a day at (or beyond) one of these values counts as a
+# "disruption day" for that hazard. In reality these would come from the
+# company's own hub-closure history.
+# -----------------------------------------------------------------------------
+[thresholds]
+heavy_snow_cm = 5.0       # daily snowfall >= 5 cm (~2 in)
+extreme_cold_c = -15.0    # daily minimum temperature <= -15 °C (5 °F)
+damaging_gust_kmh = 75.0  # daily max wind gust >= 75 km/h (~47 mph)
+heavy_rain_mm = 50.0      # daily precipitation >= 50 mm (~2 in)
+extreme_heat_c = 38.0     # daily maximum temperature >= 38 °C (100 °F)
+
+# Thresholds used only for descriptive stats (e.g. "% of days with snowfall").
+[stat_thresholds]
+any_snowfall_cm = 0.1     # a "snowfall day" = at least 0.1 cm (ignores model trace amounts)
+any_precip_mm = 1.0       # a "wet day" = at least 1 mm
+
+# -----------------------------------------------------------------------------
+# Hazard sub-scores. Each hazard mixes several inputs:
+#   normalised = min(100, value / cap * 100)     (fixed scale, not relative to other hubs)
+#   hazard score = sum(weight * normalised)      (weights in a hazard sum to 1)
+# Observed inputs are average disruption days per year (from Open-Meteo).
+# nri_* inputs are FEMA National Risk Index annualized frequencies (events/year)
+# for the hub's county; their caps are the national 95th percentile across all
+# ~3,200 US counties (NRI December 2025), so a cap means "top 5% of the US".
+# -----------------------------------------------------------------------------
+[hazards.winter]
+snow_days = { weight = 0.5, cap = 20.0 }   # heavy-snow days per year
+cold_days = { weight = 0.3, cap = 20.0 }   # extreme-cold days per year
+nri_WNTW  = { weight = 0.2, cap = 25.0 }   # NRI winter weather events per year
+
+[hazards.wind]
+# Hurricane & damaging wind. NRI gets the larger weight: 5 years of weather
+# rarely contains a hurricane landfall, NRI's long record does.
+gust_days = { weight = 0.4, cap = 10.0 }   # damaging-gust days per year
+nri_HRCN  = { weight = 0.6, cap = 0.25 }   # NRI hurricane events per year
+
+[hazards.flood]
+rain_days = { weight = 0.5, cap = 8.0 }    # heavy-rain days per year
+nri_IFLD  = { weight = 0.25, cap = 3.5 }   # NRI inland flooding events per year
+nri_CFLD  = { weight = 0.25, cap = 4.8 }   # NRI coastal flooding events per year
+
+[hazards.heat]
+heat_days = { weight = 0.7, cap = 60.0 }   # extreme-heat days per year
+nri_HWAV  = { weight = 0.3, cap = 17.8 }   # NRI heat wave events per year
+
+# Overall (composite) score = weighted mean of the hazard sub-scores.
+# Equal weights: without cost data there is no basis to rank one hazard above another.
+[composite]
+winter = 0.25
+wind = 0.25
+flood = 0.25
+heat = 0.25
