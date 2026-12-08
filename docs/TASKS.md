@@ -8,6 +8,8 @@ View as a board: `python -m http.server 8001` in the repo root, then open http:/
 ## In progress
 
 ## Done
+- T22 [M] README (fresh-clone run instructions)
+- T21 [M] ARCHITECTURE.md
 - T20 [M] Eval set + runner
 - T19 [M] API & robustness tests
 - T18 [M] Merge, real ingest, end-to-end check
@@ -30,6 +32,6 @@ View as a board: `python -m http.server 8001` in the repo root, then open http:/
 - T05 [M] Contracts, stubs, fixture DB
 
 ## Later (after the cut line, not tonight)
-- T21 ARCHITECTURE.md · T22 README · T23 AI session export
+- T23 AI session export
 - T24 Voice · T25 Financial-loss model · T26 Risk-change alerts · T27 Session TTL · T28 Deploy
 - T29 Rule-based confidence (code lowers it on tool errors, partial-year caveats, capped inputs) · T30 `weather_stat` date ranges (start/end date or last N days, e.g. "last 12 months")
