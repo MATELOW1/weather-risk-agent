@@ -35,8 +35,13 @@ from app.schemas import FinalAnswer  # noqa: E402
 
 PLACEHOLDER_ASSUMPTION = agent.NO_ASSUMPTIONS        # code-added when the model gave none
 FALLBACK_PREFIX = "System fallback reply"             # see agent.fallback()
+# Words that count as "mentioning" a hazard in an answer (mentions_top_driver check).
 HAZARD_WORDS = {"winter": ["winter", "snow", "cold", "ice"], "wind": ["wind", "hurricane", "gust"],
-                "flood": ["flood", "rain"], "heat": ["heat", "hot"]}
+                "flood": ["flood", "rain"], "heat": ["heat", "hot"],
+                "storm": ["storm", "tornado", "hail", "thunderstorm"]}
+# Fail at start-up, not mid-run after paid LLM calls, if a hazard is added to the config.
+assert set(HAZARD_WORDS) == set(scoring.HAZARDS), \
+    f"HAZARD_WORDS must cover every hazard in config/scoring.toml: {scoring.HAZARDS}"
 
 
 # ---------------------------------------------------------------- small helpers
