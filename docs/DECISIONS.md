@@ -82,3 +82,16 @@ Every design decision, the alternatives considered, and why.
 | C-9 | Fallback answer: confidence low, assumption "System fallback reply: ..."; not added to history | Add to history | History stays the exact API exchange; evals detect fallbacks by that prefix | made overnight — needs review |
 | C-10 | No prompt caching; system prompt contains today's date | cache_control | Simplicity; small prompt | made overnight — needs review |
 | C-11 | Effort `medium` on every call | low / high | Balanced cost/quality for multi-step tool use (Opus 5.5 default is medium anyway) | made overnight — needs review |
+
+**Lane A (data ingest)**
+
+| # | Decision | Alternatives considered | Reason | Status |
+|---|---|---|---|---|
+| A-1 | Retry dropped connections/timeouts twice (15 s apart) during the history ingest | Log and continue only | ~40% of long archive requests were cut off by the server on the first run; the retry fixed all of them (final run: 0 failures, no HTTP 429 seen) | made overnight — needs review |
+| A-2 | `parse_daily()` in `app/openmeteo.py` shared by the history ingest and the live client | Two parsers | Both APIs return the same "daily" block | made overnight — needs review |
+| A-3 | `fetch_live()` (real call) beside `fetch_daily()` (replay-aware); `record()` always calls live | Toggle env var in record | No global state changes | made overnight — needs review |
+| A-4 | Unexpected NRI version = warning, not error | Hard fail | Data still usable | made overnight — needs review |
+| A-5 | Archive end date = local today - 6 days; days are local (`timezone=auto`) | UTC days | Matches the spec | made overnight — needs review |
+| A-6 | Final HTTP 429 stops the ingest and lists remaining hubs as failed (re-run resumes) | Raise | Simple CLI summary | made overnight — needs review |
+| A-7 | (fixed by main session) `is_forecast` compares against each hub's **local** date, not UTC | UTC date (original contract) | On a US evening UTC is already tomorrow, so tomorrow's forecast was labelled as past weather. Snapshot re-recorded | made overnight — needs review |
+| A-8 | Note: Baltimore, St. Louis and Richmond map to their independent *cities* (NRI counties 24510, 29510, 51760); NULL NRI frequency can mean "Not Applicable" **or** "Insufficient Data" (check the rating) | — | Correct for NRI; worth knowing when reading county names | made overnight — needs review |

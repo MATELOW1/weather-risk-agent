@@ -12,7 +12,7 @@ the same "daily" block, so one function turns it into rows.
 """
 import json
 import os
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import httpx
 
@@ -43,15 +43,25 @@ def parse_daily(daily: dict) -> list[dict]:
     return rows
 
 
-def parse_forecast(hubs: list[dict], payload, today: str) -> dict:
-    """Map the API response to {hub_id: rows}, adding is_forecast (date after today)."""
+def local_today(location: dict) -> str:
+    """Today's date at the location (days from the API are local, timezone=auto)."""
+    now = datetime.now(timezone.utc) + timedelta(seconds=location.get("utc_offset_seconds", 0))
+    return now.date().isoformat()
+
+
+def parse_forecast(hubs: list[dict], payload, today: str | None = None) -> dict:
+    """Map the API response to {hub_id: rows}, adding is_forecast (date after today).
+
+    `today` is for tests; normally each location's own local date is used, so a US evening
+    (already "tomorrow" in UTC) doesn't mislabel tomorrow's forecast as past weather."""
     # With one location the API returns a single object, with several a list (same order).
     locations = payload if isinstance(payload, list) else [payload]
     result = {}
     for hub, location in zip(hubs, locations):
         rows = parse_daily(location["daily"])
+        day = today or local_today(location)
         for row in rows:
-            row["is_forecast"] = row["date"] > today  # ISO dates compare correctly as text
+            row["is_forecast"] = row["date"] > day  # ISO dates compare correctly as text
         result[hub["id"]] = rows
     return result
 
@@ -62,7 +72,7 @@ def fetch_daily(hubs: list[dict], past_days: int = 7, forecast_days: int = 7) ->
     Returns {hub_id: [ {"date": "YYYY-MM-DD", "snowfall_cm": float|None, "precip_mm": ...,
                         "gust_max_kmh": ..., "tmin_c": ..., "tmax_c": ...,
                         "is_forecast": bool}, ... ]}
-    is_forecast = date > today (UTC). One HTTP request for all hubs (multi-coordinate).
+    is_forecast = date > today (the hub's local date). One HTTP request for all hubs (multi-coordinate).
     Raises RuntimeError with a readable message on HTTP/network failure.
     """
     replay = os.getenv("OPENMETEO_REPLAY")
@@ -90,8 +100,7 @@ def fetch_live(hubs: list[dict], past_days: int, forecast_days: int) -> dict:
         response.raise_for_status()
     except httpx.HTTPError as e:
         raise RuntimeError(f"Open-Meteo forecast request failed: {e}") from e
-    today = datetime.now(timezone.utc).date().isoformat()
-    return parse_forecast(hubs, response.json(), today)
+    return parse_forecast(hubs, response.json())
 
 
 def record(hubs: list[dict], path: str, past_days: int = 7, forecast_days: int = 7) -> None:
