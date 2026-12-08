@@ -9,20 +9,20 @@ View as a board: `python -m http.server 8001` in the repo root, then open http:/
 
 ## In progress
 - T20 [M] Eval set + runner
-- T17 [D] Chat UI
-- T16 [D] FastAPI endpoints
 - T15 [C] CLI REPL
 - T14 [C] Agent loop + prompt
 - T13 [C] 8 tools
-- T12 [B] Scoring tests
-- T11 [B] Scores + breakdown
-- T10 [B] Disruption-day metrics
 - T09 [A] Live Open-Meteo client (+ replay mode)
 - T08 [A] NRI load (ArcGIS)
 - T07 [A] Open-Meteo archive ingest (resumable)
 - T06 [A] Seed hubs + county FIPS
 
 ## Done
+- T17 [D] Chat UI
+- T16 [D] FastAPI endpoints
+- T12 [B] Scoring tests
+- T11 [B] Scores + breakdown
+- T10 [B] Disruption-day metrics
 - T01 [M] Repo bootstrap
 - T02 [M] Decision log + task board
 - T03 [M] Scoring config
