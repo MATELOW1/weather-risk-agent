@@ -13,6 +13,8 @@ sys.path.insert(0, str(ROOT))
 
 FIXTURE_DB = Path(tempfile.mkdtemp()) / "fixture.db"
 os.environ["RISK_DB"] = str(FIXTURE_DB)
+# Frozen scoring config: expected numbers in tests are computed from it.
+os.environ["RISK_CONFIG"] = str(ROOT / "tests" / "fixtures" / "scoring_test.toml")
 
 from tests.fixtures.make_fixture_db import build  # noqa: E402
 

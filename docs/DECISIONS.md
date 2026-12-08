@@ -38,6 +38,8 @@ Every design decision, the alternatives considered, and why.
 | N7 | Hub ids are slugs (`denver`, `portland-or`); tools accept id or name, case-insensitive; the two Portlands are named "Portland (ME)" / "Portland (OR)" | Numeric ids | Readable in tool calls and logs | made overnight — needs review |
 | N8 | Score window = full years 2021-2025; 2026 year-to-date is stored too (for "this year" stats) but not scored; averages divide by years that actually have data | Rolling last 5×365 days | Calendar years are easy to explain; partial years would bias averages | made overnight — needs review |
 | N9 | Refusals (`stop_reason == "refusal"`) handled with a polite fallback answer; the API's beta server-side fallback models are not enabled | Enable `fallbacks` beta | Very unlikely for weather questions; keeps the loop simple. Easy to enable later | made overnight — needs review |
+| N10 | Observed-weather caps recalibrated after seeing real data: heavy snow 20->10, extreme cold 20->50, heavy rain 8->5, extreme heat 60->100 (gust stays 10). Rule: roughly the highest value among our metros in 2021-2025, set once and then fixed | Keep the initial guesses; national percentiles (no national daily data) | Initial caps saturated (Fargo/Minneapolis cold, Phoenix/Las Vegas heat) or compressed (snow max ~8/yr, rain max ~4/yr: gridded model data underestimates both). Fixed afterwards, so adding hubs still doesn't move scores | made overnight — needs review |
+| N11 | Tests use a frozen copy of the scoring config (`tests/fixtures/scoring_test.toml`, via `RISK_CONFIG`) | Tests read the live config | Analysts can tune `config/scoring.toml` without breaking hand-computed test values | made overnight — needs review |
 
 ### Made overnight by sub-agents — needs review
 

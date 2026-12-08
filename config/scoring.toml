@@ -33,25 +33,28 @@ any_precip_mm = 1.0       # a "wet day" = at least 1 mm
 # nri_* inputs are FEMA National Risk Index annualized frequencies (events/year)
 # for the hub's county; their caps are the national 95th percentile across all
 # ~3,200 US counties (NRI December 2025), so a cap means "top 5% of the US".
+# Observed-weather caps were calibrated ONCE against the 2021-2025 data of our metros (roughly
+# the highest value seen, so the most exposed hub is near 100 without many hubs saturating),
+# then fixed: they do not move when hubs are added. Calibration notes next to each cap.
 # -----------------------------------------------------------------------------
 [hazards.winter]
-snow_days = { weight = 0.5, cap = 20.0 }   # heavy-snow days per year
-cold_days = { weight = 0.3, cap = 20.0 }   # extreme-cold days per year
+snow_days = { weight = 0.5, cap = 10.0 }   # heavy-snow days per year (observed max ~8: model data underestimates snow)
+cold_days = { weight = 0.3, cap = 50.0 }   # extreme-cold days per year (Fargo ~47, Minneapolis ~39)
 nri_WNTW  = { weight = 0.2, cap = 25.0 }   # NRI winter weather events per year
 
 [hazards.wind]
 # Hurricane & damaging wind. NRI gets the larger weight: 5 years of weather
 # rarely contains a hurricane landfall, NRI's long record does.
-gust_days = { weight = 0.4, cap = 10.0 }   # damaging-gust days per year
+gust_days = { weight = 0.4, cap = 10.0 }   # damaging-gust days per year (most hubs < 8; Buffalo ~16)
 nri_HRCN  = { weight = 0.6, cap = 0.25 }   # NRI hurricane events per year
 
 [hazards.flood]
-rain_days = { weight = 0.5, cap = 8.0 }    # heavy-rain days per year
+rain_days = { weight = 0.5, cap = 5.0 }    # heavy-rain days per year (Gulf Coast ~4)
 nri_IFLD  = { weight = 0.25, cap = 3.5 }   # NRI inland flooding events per year
 nri_CFLD  = { weight = 0.25, cap = 4.8 }   # NRI coastal flooding events per year
 
 [hazards.heat]
-heat_days = { weight = 0.7, cap = 60.0 }   # extreme-heat days per year
+heat_days = { weight = 0.7, cap = 100.0 }  # extreme-heat days per year (Phoenix ~100, Las Vegas ~80)
 nri_HWAV  = { weight = 0.3, cap = 17.8 }   # NRI heat wave events per year
 
 # Overall (composite) score = weighted mean of the hazard sub-scores.
