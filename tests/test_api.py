@@ -32,7 +32,8 @@ def test_index_serves_html():
     assert "Weather Risk Intelligence Agent" in r.text
 
 
-def test_chat_new_session_and_valid_response():
+def test_chat_new_session_and_valid_response(monkeypatch):
+    monkeypatch.setattr(api.agent, "run_turn", fake_run_turn([]))  # never call the real LLM in tests
     r = client.post("/chat", json={"message": "Hello"})
     assert r.status_code == 200
     body = ChatResponse.model_validate(r.json())  # raises if the shape is wrong
