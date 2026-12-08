@@ -64,3 +64,19 @@ Every design decision, the alternatives considered, and why.
 | B-5 | Scores summed from unrounded parts, rounded once (shown contributions may differ by ~0.1) | Sum rounded parts | Avoids accumulated rounding error | made overnight — needs review |
 | B-6 | `top_drivers` = top 2 hazards (stable order on ties); missing metric = 0; hub without county FIPS still scored on weather only | Exclude | Robust and simple | made overnight — needs review |
 | B-7 | `rank` region filter is exact/case-sensitive (tools must pass the enum value) | Case-insensitive | Region is a fixed enum in the schema | made overnight — needs review |
+
+**Lane C (tools + agent loop)**
+
+| # | Decision | Alternatives considered | Reason | Status |
+|---|---|---|---|---|
+| C-1 | Hub resolver matches id, slugified name, or name without "(ST)"; several matches -> "ambiguous" error with options; unknown -> error listing 8 hub ids + "call list_hubs" | Fuzzy matching | Predictable and explainable | made overnight — needs review |
+| C-2 | Live tools: `hubs` wins over `region`; neither = all hubs. Recent window includes today; forecast = the next N days after today | Error on both | Simplest reading of "either/or" | made overnight — needs review |
+| C-3 | Live outputs list only non-zero flags per hub plus a `definitions` map (flag -> threshold) | All flags with zeros | Smaller tool output for 50 hubs | made overnight — needs review |
+| C-4 | `compare_hubs.top_component` = largest contribution | First component | Explains most of the score | made overnight — needs review |
+| C-5 | Extra caveat when a hub's score rests on < 5 years of data | None | Data-quality fact code knows | made overnight — needs review |
+| C-6 | Local `HAZARD_NAMES` map in tools.py | Import from ingest | No cross-lane dependency | made overnight — needs review |
+| C-7 | History keeps SDK content objects as received (thinking blocks must go back unchanged) | Convert to dicts | Verified live; sessions are in memory so no JSON needed | made overnight — needs review |
+| C-8 | JSON-retry and step-limit calls use `tool_choice: none`; notes are appended to the pending user message | auto; separate message | Only an answer is wanted then; avoids two consecutive user messages | made overnight — needs review |
+| C-9 | Fallback answer: confidence low, assumption "System fallback reply: ..."; not added to history | Add to history | History stays the exact API exchange; evals detect fallbacks by that prefix | made overnight — needs review |
+| C-10 | No prompt caching; system prompt contains today's date | cache_control | Simplicity; small prompt | made overnight — needs review |
+| C-11 | Effort `medium` on every call | low / high | Balanced cost/quality for multi-step tool use (Opus 5.5 default is medium anyway) | made overnight — needs review |

@@ -32,7 +32,8 @@ if "--live" not in sys.argv:
 from app import agent, db, metrics, scoring, tools  # noqa: E402
 from app.schemas import FinalAnswer  # noqa: E402
 
-PLACEHOLDER_ASSUMPTION = "No interpretation assumptions were stated by the model."
+PLACEHOLDER_ASSUMPTION = agent.NO_ASSUMPTIONS        # code-added when the model gave none
+FALLBACK_PREFIX = "System fallback reply"             # see agent.fallback()
 HAZARD_WORDS = {"winter": ["winter", "snow", "cold", "ice"], "wind": ["wind", "hurricane", "gust"],
                 "flood": ["flood", "rain"], "heat": ["heat", "hot"]}
 
@@ -110,9 +111,12 @@ def check_turn(turn: dict, res, grounded: list[float]) -> list[tuple[str, bool, 
     out = []
 
     # Always-on checks.
+    # Schema: the answer validates AND is the model's own (not the code's fallback reply,
+    # which is what the agent returns when the model's JSON was invalid twice / refused).
     try:
         FinalAnswer.model_validate(ans.model_dump())
-        out.append(("schema", True, ""))
+        fallback = any(a.startswith(FALLBACK_PREFIX) for a in ans.assumptions)
+        out.append(("schema", not fallback, "agent fallback reply" if fallback else ""))
     except Exception as e:  # noqa: BLE001
         out.append(("schema", False, str(e)[:120]))
     real = [a for a in ans.assumptions if a != PLACEHOLDER_ASSUMPTION]
