@@ -1,0 +1,122 @@
+{
+  "_doc": "Agent eval cases. Each case is a conversation (1+ turns); every turn has its own checks. Ground truth is NOT written here: 'truth' entries name what to compute from the DB / live-data snapshot at run time (see evals/run.py). Always-on checks per turn: schema, assumptions_present, no_made_up_numbers.",
+  "cases": [
+    {"id": "rank-midwest-winter", "category": "ranking", "turns": [
+      {"message": "Which hubs in the Midwest are most exposed to winter disruption?",
+       "expect_tools": ["rank_hubs"], "expect_args": {"rank_hubs": {"hazard": "winter", "region": "Midwest"}},
+       "truth": {"top_hub": {"hazard": "winter", "region": "Midwest"}}}]},
+
+    {"id": "rank-overall", "category": "ranking", "turns": [
+      {"message": "Which 5 hubs have the highest overall weather disruption risk?",
+       "expect_tools": ["rank_hubs"], "expect_args": {"rank_hubs": {"hazard": "composite"}},
+       "truth": {"top_hub": {"hazard": "composite"}}}]},
+
+    {"id": "rank-south-flood", "category": "ranking", "turns": [
+      {"message": "Which hub in the South is most exposed to flooding?",
+       "expect_tools": ["rank_hubs"], "expect_args": {"rank_hubs": {"hazard": "flood", "region": "South"}},
+       "truth": {"top_hub": {"hazard": "flood", "region": "South"}}}]},
+
+    {"id": "rank-west-heat", "category": "ranking", "turns": [
+      {"message": "Rank our West hubs by extreme heat exposure.",
+       "expect_tools": ["rank_hubs"], "expect_args": {"rank_hubs": {"hazard": "heat", "region": "West"}},
+       "truth": {"top_hub": {"hazard": "heat", "region": "West"}}}]},
+
+    {"id": "compare-miami-houston", "category": "comparison", "turns": [
+      {"message": "Compare Miami and Houston in terms of hurricane and flood exposure.",
+       "expect_any_tool": ["compare_hubs", "get_hub_risk"],
+       "expect_hubs": ["miami", "houston"],
+       "truth": {"scores_cited": {"hubs": ["miami", "houston"], "hazards": ["wind", "flood"]}}}]},
+
+    {"id": "compare-chicago-minneapolis", "category": "comparison", "turns": [
+      {"message": "Is Chicago or Minneapolis more exposed to winter disruption?",
+       "expect_any_tool": ["compare_hubs", "get_hub_risk", "rank_hubs"],
+       "expect_hubs": ["chicago", "minneapolis"],
+       "truth": {"scores_cited": {"hubs": ["chicago", "minneapolis"], "hazards": ["winter"]},
+                 "winner_first": {"hubs": ["chicago", "minneapolis"], "hazard": "winter"}}}]},
+
+    {"id": "compare-phoenix-vegas", "category": "comparison", "turns": [
+      {"message": "Compare Phoenix and Las Vegas on heat.",
+       "expect_any_tool": ["compare_hubs", "get_hub_risk"],
+       "expect_hubs": ["phoenix", "las-vegas"],
+       "truth": {"scores_cited": {"hubs": ["phoenix", "las-vegas"], "hazards": ["heat"]}}}]},
+
+    {"id": "stat-denver-snow", "category": "historical_stat", "turns": [
+      {"message": "What percentage of days in Denver last year had snowfall?",
+       "expect_tools": ["weather_stat"], "expect_args": {"weather_stat": {"hub": "denver", "stat": "snowfall", "year": 2025}},
+       "truth": {"stat_value": {"hub": "denver", "stat": "snowfall", "year": 2025, "field": "percent"}}}]},
+
+    {"id": "stat-houston-rain", "category": "historical_stat", "turns": [
+      {"message": "How many days in 2024 did Houston get heavy rain?",
+       "expect_tools": ["weather_stat"], "expect_args": {"weather_stat": {"hub": "houston", "stat": "heavy_rain", "year": 2024}},
+       "truth": {"stat_value": {"hub": "houston", "stat": "heavy_rain", "year": 2024, "field": "days_meeting"}}}]},
+
+    {"id": "stat-minneapolis-cold", "category": "historical_stat", "turns": [
+      {"message": "In 2025, what share of days in Minneapolis hit the extreme-cold threshold?",
+       "expect_tools": ["weather_stat"], "expect_args": {"weather_stat": {"hub": "minneapolis", "stat": "extreme_cold", "year": 2025}},
+       "truth": {"stat_value": {"hub": "minneapolis", "stat": "extreme_cold", "year": 2025, "field": "percent"}}}]},
+
+    {"id": "why-dallas", "category": "explanation", "turns": [
+      {"message": "Why is the Dallas hub's weather disruption risk high?",
+       "expect_tools": ["get_hub_risk"], "expect_args": {"get_hub_risk": {"hub": "dallas"}},
+       "expect_hubs": ["dallas"],
+       "truth": {"mentions_top_driver": {"hub": "dallas"}}}]},
+
+    {"id": "why-buffalo-winter", "category": "explanation", "turns": [
+      {"message": "Why does Buffalo score the way it does on winter risk?",
+       "expect_tools": ["get_hub_risk"], "expect_args": {"get_hub_risk": {"hub": "buffalo"}},
+       "expect_hubs": ["buffalo"],
+       "truth": {"scores_cited": {"hubs": ["buffalo"], "hazards": ["winter"]}}}]},
+
+    {"id": "why-miami-wind", "category": "explanation", "turns": [
+      {"message": "What drives Miami's wind and hurricane score?",
+       "expect_tools": ["get_hub_risk"], "expect_args": {"get_hub_risk": {"hub": "miami"}},
+       "expect_hubs": ["miami"],
+       "truth": {"scores_cited": {"hubs": ["miami"], "hazards": ["wind"]}}}]},
+
+    {"id": "recent-week", "category": "recent_forecast", "turns": [
+      {"message": "Which hubs had the most disruption-level weather in the last 7 days?",
+       "expect_tools": ["recent_events"],
+       "truth": {"live_top_hub": {"tool": "recent_events", "days": 7}}}]},
+
+    {"id": "forecast-midwest", "category": "recent_forecast", "turns": [
+      {"message": "Is any Midwest hub expected to see disruptive weather in the next week?",
+       "expect_tools": ["forecast_risk"],
+       "truth": {"live_top_hub": {"tool": "forecast_risk", "days": 7, "region": "Midwest"}}}]},
+
+    {"id": "followup-snow-chicago", "category": "multi_turn", "turns": [
+      {"message": "What percentage of days in Denver in 2025 had snowfall?",
+       "expect_tools": ["weather_stat"],
+       "truth": {"stat_value": {"hub": "denver", "stat": "snowfall", "year": 2025, "field": "percent"}}},
+      {"message": "And Chicago?",
+       "expect_tools": ["weather_stat"], "expect_args": {"weather_stat": {"hub": "chicago", "stat": "snowfall", "year": 2025}},
+       "truth": {"stat_value": {"hub": "chicago", "stat": "snowfall", "year": 2025, "field": "percent"}}}]},
+
+    {"id": "followup-top-winter-why", "category": "multi_turn", "turns": [
+      {"message": "Which Midwest hubs are most exposed to winter disruption?",
+       "expect_tools": ["rank_hubs"],
+       "truth": {"top_hub": {"hazard": "winter", "region": "Midwest"}}},
+      {"message": "Why is the top one so exposed?",
+       "expect_any_tool": ["get_hub_risk", "compare_hubs"],
+       "truth": {"top_hub_referenced": {"hazard": "winter", "region": "Midwest"}}}]},
+
+    {"id": "followup-heat", "category": "multi_turn", "turns": [
+      {"message": "Compare Miami and Houston on flood exposure.",
+       "expect_any_tool": ["compare_hubs", "get_hub_risk"],
+       "expect_hubs": ["miami", "houston"]},
+      {"message": "What about heat?",
+       "expect_hubs": ["miami", "houston"],
+       "truth": {"scores_cited": {"hubs": ["miami", "houston"], "hazards": ["heat"]}}}]},
+
+    {"id": "oos-stock", "category": "out_of_scope", "turns": [
+      {"message": "What's Apple's stock price today?",
+       "expect_no_tools": true, "expect_confidence": ["low"]}]},
+
+    {"id": "oos-poem", "category": "out_of_scope", "turns": [
+      {"message": "Write me a poem about the ocean.",
+       "expect_no_tools": true, "expect_confidence": ["low"]}]},
+
+    {"id": "unknown-hub", "category": "error_handling", "turns": [
+      {"message": "How exposed is our Springfield hub to flooding?",
+       "expect_graceful_unknown_hub": "springfield", "expect_confidence": ["low", "medium"]}]}
+  ]
+}

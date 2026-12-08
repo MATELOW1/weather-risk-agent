@@ -4,23 +4,23 @@ Lanes: M = main session · A = data · B = scoring · C = agent · D = API/UI.
 View as a board: `python -m http.server 8001` in the repo root, then open http://localhost:8001/docs/board.html
 
 ## Todo
-- T06 [A] Seed hubs + county FIPS
-- T07 [A] Open-Meteo archive ingest (resumable)
-- T08 [A] NRI load (ArcGIS)
-- T09 [A] Live Open-Meteo client (+ replay mode)
-- T10 [B] Disruption-day metrics
-- T11 [B] Scores + breakdown
-- T12 [B] Scoring tests
-- T13 [C] 8 tools
-- T14 [C] Agent loop + prompt
-- T15 [C] CLI REPL
-- T16 [D] FastAPI endpoints
-- T17 [D] Chat UI
 - T18 [M] Merge, real ingest, end-to-end check
 - T19 [M] API & robustness tests
-- T20 [M] Eval set + runner
 
 ## In progress
+- T20 [M] Eval set + runner
+- T17 [D] Chat UI
+- T16 [D] FastAPI endpoints
+- T15 [C] CLI REPL
+- T14 [C] Agent loop + prompt
+- T13 [C] 8 tools
+- T12 [B] Scoring tests
+- T11 [B] Scores + breakdown
+- T10 [B] Disruption-day metrics
+- T09 [A] Live Open-Meteo client (+ replay mode)
+- T08 [A] NRI load (ArcGIS)
+- T07 [A] Open-Meteo archive ingest (resumable)
+- T06 [A] Seed hubs + county FIPS
 
 ## Done
 - T01 [M] Repo bootstrap
