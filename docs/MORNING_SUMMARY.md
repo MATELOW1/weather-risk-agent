@@ -57,7 +57,7 @@ All are in `docs/DECISIONS.md` with alternatives and reasons, status "made overn
 - **Eval "no made-up numbers" check** allows numbers from tools, user messages and the system prompt, plus differences of two such numbers and small integers 0-10. Unit conversions (°C->°F) would be flagged on purpose.
 - **Live forecast dates (fixed):** lane A's client compared dates against UTC, so on a US evening tomorrow's forecast counted as past weather. Fixed to use each hub's local date (A-7), and the snapshot was re-recorded.
 - **A test was silently calling the real LLM (fixed).** After the merge, one API test (written against the stub agent) made a real Claude call on every pytest run. It surfaced when the credit ran out. It now uses a fake agent, and `tests/conftest.py` sets a dummy API key so this can't happen again. Also: once, I committed while a test was failing (fixed in the next commit).
-- **Worktrees:** the automatic worktree isolation failed (it nests worktrees inside the repo), so I created sibling worktrees in `C:/Users/Lenovo/Documents/Matan/Work/moveo-worktrees/`. They're merged and can be deleted (`git worktree remove`).
+- **Worktrees:** the automatic worktree isolation failed (it nests worktrees inside the repo), so the lanes ran in sibling worktrees. All are merged and removed (this also deleted the copy of `.env` lane C needed). Branches `lane-a`..`lane-d` remain for history.
 
 ## 4. What to read first (in order)
 1. `docs/DECISIONS.md`: the why behind everything; review the "made overnight" rows.
