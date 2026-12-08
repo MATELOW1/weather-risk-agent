@@ -82,6 +82,12 @@ Open <http://127.0.0.1:8000/>. Answers take about 10 seconds. Each answer shows:
 - a grey box of system data notes, written by code, not the AI;
 - the tools that were called.
 
+**Voice input (🎤 button):** click it, speak your question, and the text appears in the
+message box for you to check and send. It uses the browser's built-in Web Speech API, so it
+works in **Chrome and Edge** only. Other browsers don't show the button. The browser asks for
+microphone access the first time. In Chrome, the audio is sent to Google's speech service
+for recognition.
+
 **Terminal chat** (same agent, no server):
 
 ```bash

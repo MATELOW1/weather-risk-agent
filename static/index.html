@@ -38,6 +38,7 @@
   #input { flex: 1; padding: 10px; font-size: 1rem; border: 1px solid #9aa5b1; border-radius: 6px; }
   form button, #newChat { padding: 8px 14px; border-radius: 6px; border: 1px solid #2563eb; background: #2563eb; color: #fff; cursor: pointer; }
   #newChat { background: #fff; color: #2563eb; }
+  #mic.listening { background: #dc2626; border-color: #dc2626; }  /* red while recording */
   button:disabled { opacity: 0.5; cursor: wait; }
   #loading { color: #52606d; font-style: italic; font-size: 0.9rem; margin-top: 6px; }
 </style>
@@ -60,7 +61,8 @@
 
   <form id="form">
     <input id="input" placeholder="Ask a question about hub weather risk..." autocomplete="off">
-    <!-- FUTURE (bonus task): voice input button goes here, using the browser's Web Speech API (D10). -->
+    <!-- Voice input (bonus): hidden unless the browser supports the Web Speech API (Chrome/Edge). -->
+    <button id="mic" type="button" title="Speak your question" hidden>🎤</button>
     <button id="send" type="submit">Send</button>
   </form>
 </div>
@@ -187,6 +189,31 @@ document.getElementById("newChat").addEventListener("click", () => {
   log.innerHTML = "";
   input.focus();
 });
+
+// Voice input: the browser turns speech into text and we put it in the message box.
+// The user reviews it and presses Send (we don't auto-send, so recognition mistakes can be fixed).
+// Chrome/Edge expose the API as webkitSpeechRecognition; other browsers just don't show the button.
+const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (Recognition) {
+  const mic = document.getElementById("mic");
+  const rec = new Recognition();
+  rec.lang = "en-US";
+  rec.interimResults = true;  // show words as they are recognised
+  rec.onresult = e => {
+    input.value = Array.from(e.results).map(r => r[0].transcript).join("");
+  };
+  rec.onend = () => { mic.classList.remove("listening"); input.focus(); };
+  rec.onerror = e => {
+    if (e.error === "not-allowed") alert("Microphone access was blocked. Allow it in the browser to use voice input.");
+  };
+  mic.hidden = false;
+  mic.addEventListener("click", () => {
+    if (mic.classList.contains("listening")) { rec.stop(); return; }  // second click stops early
+    input.value = "";
+    mic.classList.add("listening");
+    rec.start();  // stops by itself after a pause in speech
+  });
+}
 
 EXAMPLES.forEach(q => {
   const b = el("button", null, q);
