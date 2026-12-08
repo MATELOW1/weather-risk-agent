@@ -72,7 +72,7 @@ app/
 config/scoring.toml   every threshold, cap and weight, each commented
 data/hubs.json        the 50 hubs (name, state, region, lat/lon)
 data/risk.db          SQLite database built by the ingest
-static/index.html     chat UI (plain HTML + JS, no build step)
+static/index.html     chat UI (plain HTML + JS, no build step; mic button for voice input)
 tests/                pytest on a small synthetic DB (no network, no API key)
 evals/                agent eval: cases.json, run.py, recorded live-weather snapshot
 docs/                 this file, DECISIONS.md, TASKS.md
@@ -289,4 +289,4 @@ Last full run, before the storm hazard was added: 142/142 checks.
 5. **Score storm/other hazards from observed data** where a source exists (e.g. NOAA storm
    events).
 6. **Production:** session TTL and store, auth, scheduled re-ingest, score-change alerts
-   (webhook), voice in the UI, deploy.
+   (webhook), spoken answers (text-to-speech), deploy.
