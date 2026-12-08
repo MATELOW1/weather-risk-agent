@@ -21,12 +21,25 @@ HISTORY_START = date(2021, 1, 1)
 PAUSE_BETWEEN_HUBS = 10  # seconds
 RATE_LIMIT_WAIT = 60     # seconds
 RATE_LIMIT_RETRIES = 3
+NETWORK_RETRIES = 2      # extra tries after a dropped connection / timeout
+NETWORK_RETRY_WAIT = 15  # seconds
 
 
 def next_start(conn: sqlite3.Connection, hub_id: str) -> date:
     """First day still missing for this hub: the day after the latest stored date."""
     latest = conn.execute("SELECT MAX(date) FROM weather_daily WHERE hub_id = ?", (hub_id,)).fetchone()[0]
     return date.fromisoformat(latest) + timedelta(days=1) if latest else HISTORY_START
+
+
+def get_with_network_retry(params: dict) -> httpx.Response:
+    """GET the archive, retrying dropped connections/timeouts (seen often on long requests)."""
+    for attempt in range(NETWORK_RETRIES):
+        try:
+            return httpx.get(ARCHIVE_URL, params=params, timeout=120)
+        except httpx.TransportError as e:  # network-level failure, not an HTTP error status
+            print(f"    network error ({e}), retrying in {NETWORK_RETRY_WAIT}s")
+            time.sleep(NETWORK_RETRY_WAIT)
+    return httpx.get(ARCHIVE_URL, params=params, timeout=120)  # last try: errors go to the caller
 
 
 def fetch_history(lat: float, lon: float, start: date, end: date) -> dict | None:
@@ -41,7 +54,7 @@ def fetch_history(lat: float, lon: float, start: date, end: date) -> dict | None
         "timezone": "auto",  # days in the hub's local time
     }
     for attempt in range(RATE_LIMIT_RETRIES + 1):
-        response = httpx.get(ARCHIVE_URL, params=params, timeout=120)
+        response = get_with_network_retry(params)
         if response.status_code != 429:
             response.raise_for_status()
             return response.json()
