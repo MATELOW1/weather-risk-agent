@@ -9,8 +9,9 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
 
-Hazard = Literal["winter", "wind", "flood", "heat"]
-HazardOrComposite = Literal["composite", "winter", "wind", "flood", "heat"]
+# Must match the hazards in config/scoring.toml (checked by tests/test_contracts.py).
+Hazard = Literal["winter", "wind", "flood", "heat", "storm"]
+HazardOrComposite = Literal["composite", "winter", "wind", "flood", "heat", "storm"]
 Region = Literal["Northeast", "Midwest", "South", "West"]
 # Descriptive daily stats for weather_stat (definitions in app/metrics.py STAT_DEFS).
 Stat = Literal["snowfall", "heavy_snow", "extreme_cold", "damaging_gust",
@@ -39,7 +40,7 @@ class GetHubRiskInput(Strict):
 
 class CompareHubsInput(Strict):
     hubs: list[str]
-    hazards: list[Hazard] | None = None  # None = all four hazards
+    hazards: list[Hazard] | None = None  # None = all hazards
 
 
 class WeatherStatInput(Strict):

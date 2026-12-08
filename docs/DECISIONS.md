@@ -25,6 +25,13 @@ Every design decision, the alternatives considered, and why.
 | D16 | Evals: pytest for deterministic code; ~20-case agent eval with per-turn checks (schema, tool+args, grounding, no made-up numbers, assumptions, follow-ups, refusals, tool errors); historical truth from DB, live cases in replay mode by default (`--live` optional) | LLM-as-judge only | Deterministic, repeatable checks; live data can't have fixed answers |
 | D17 | Follow-ups (not tonight): financial-loss model, session TTL, ensemble forecast probabilities | — | User request / future work |
 
+## Agreed after UI testing (2026-12-08)
+
+| # | Decision | Alternatives considered | Reason |
+|---|---|---|---|
+| D18 | New 5th hazard **storm** = severe convective storms: NRI tornado (TRND, weight 0.4, cap 0.87/yr), hail (HAIL, 0.3, cap 8.17/yr), strong wind (SWND, 0.3, cap 6.19/yr). Caps = national 95th percentile over all 3,232 NRI counties (same rule as the other NRI caps). Composite = equal weights, 0.2 per hazard. NRI-only (Open-Meteo has no hail/tornado variable) | Put tornado/strong wind under "wind"; leave unscored and only mention them | Dallas ("why is Dallas's risk high?") ranked 11th because its biggest NRI hazards (hail #2, tornado #6 of our hubs) were not scored. Separate from "wind" because hurricanes and thunderstorms are different events with different seasons, warning times and investments (hurricane hardening vs. tornado shelters / hail-proof roofs and fleet cover). Effect: Dallas 11th -> 2nd (30.9 -> 43.0); Oklahoma City, Kansas City, Des Moines enter the top 10; Phoenix, Boston, New York, Jacksonville leave it. Weights inside storm (tornado highest: most destructive to a site) were my choice — **needs review** |
+| D19 | For "why" questions the agent also calls `get_hazard_profile` and mentions any High/Very High NRI hazard that is not in the score (`used_in_score = false`), saying it is not scored. The 3 "why" eval cases now expect that call | Rely on the score only | Analysts should learn about large hazards the model leaves out (e.g. lightning, drought, earthquake) instead of reading a score as complete |
+
 ## Made overnight (2026-12-07 night) — needs review
 
 | # | Decision | Alternatives considered | Reason | Status |

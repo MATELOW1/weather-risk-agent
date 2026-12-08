@@ -266,7 +266,8 @@ TOOLS = {
     "weather_stat": (s.WeatherStatInput, weather_stat,
                      "Count/percentage of days in a calendar year meeting a weather condition at a hub."),
     "get_hazard_profile": (s.GetHazardProfileInput, get_hazard_profile,
-                           "Raw FEMA National Risk Index data (all 18 hazards) for a hub's county."),
+                           "Raw FEMA National Risk Index data (all 18 hazards) for a hub's county, "
+                           "incl. hazards our scores do not use (used_in_score=false)."),
     "recent_events": (s.RecentEventsInput, recent_events,
                       "Disruption-level weather days at hubs over the last N days (live data)."),
     "forecast_risk": (s.ForecastRiskInput, forecast_risk,

@@ -49,7 +49,7 @@ All are in `docs/DECISIONS.md` with alternatives and reasons, status "made overn
 ## 3. Known issues, workarounds, low-confidence areas
 - **Model data, not stations.** Open-Meteo history is ERA5-based reanalysis (~10-25 km). It **underestimates snowfall and convective heavy rain** (e.g. Buffalo only ~4 heavy-snow days/yr). Scores are still useful relative to each other, but absolute day counts are low. This is in the caveats the UI shows.
 - **Caps are judgment calls** (N4, N5, N10). They're commented in `config/scoring.toml`.
-- **Score = equal-weight mean of 4 hazards.** A hub with one extreme hazard (Phoenix: heat 100) can rank below a hub that is moderate on everything. Hazard questions use the hazard sub-score, not the composite.
+- **Score = equal-weight mean of 5 hazards (storm added 2026-12-08, D18).** A hub with one extreme hazard (Phoenix: heat 100) can rank below a hub that is moderate on everything. Hazard questions use the hazard sub-score, not the composite.
 - **Sessions** are in memory and lost on restart (by design, D6). There's no per-session lock (D-7).
 - **UI and board were never opened in a browser** (no background server allowed overnight). JS syntax and HTML serving were checked automatically.
 - **Eval "no made-up numbers" check** allows numbers from tools, user messages and the system prompt, plus differences of two such numbers and small integers 0-10. Unit conversions (°C->°F) would be flagged on purpose.

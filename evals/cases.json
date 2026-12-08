@@ -57,19 +57,19 @@
 
     {"id": "why-dallas", "category": "explanation", "turns": [
       {"message": "Why is the Dallas hub's weather disruption risk high?",
-       "expect_tools": ["get_hub_risk"], "expect_args": {"get_hub_risk": {"hub": "dallas"}},
+       "expect_tools": ["get_hub_risk", "get_hazard_profile"], "expect_args": {"get_hub_risk": {"hub": "dallas"}},
        "expect_hubs": ["dallas"],
        "truth": {"mentions_top_driver": {"hub": "dallas"}}}]},
 
     {"id": "why-buffalo-winter", "category": "explanation", "turns": [
       {"message": "Why does Buffalo score the way it does on winter risk?",
-       "expect_tools": ["get_hub_risk"], "expect_args": {"get_hub_risk": {"hub": "buffalo"}},
+       "expect_tools": ["get_hub_risk", "get_hazard_profile"], "expect_args": {"get_hub_risk": {"hub": "buffalo"}},
        "expect_hubs": ["buffalo"],
        "truth": {"scores_cited": {"hubs": ["buffalo"], "hazards": ["winter"]}}}]},
 
     {"id": "why-miami-wind", "category": "explanation", "turns": [
       {"message": "What drives Miami's wind and hurricane score?",
-       "expect_tools": ["get_hub_risk"], "expect_args": {"get_hub_risk": {"hub": "miami"}},
+       "expect_tools": ["get_hub_risk", "get_hazard_profile"], "expect_args": {"get_hub_risk": {"hub": "miami"}},
        "expect_hubs": ["miami"],
        "truth": {"scores_cited": {"hubs": ["miami"], "hazards": ["wind"]}}}]},
 

@@ -57,10 +57,20 @@ nri_CFLD  = { weight = 0.25, cap = 4.8 }   # NRI coastal flooding events per yea
 heat_days = { weight = 0.7, cap = 100.0 }  # extreme-heat days per year (Phoenix ~100, Las Vegas ~80)
 nri_HWAV  = { weight = 0.3, cap = 17.8 }   # NRI heat wave events per year
 
+[hazards.storm]
+# Severe convective storms (thunderstorm season): tornado, hail, strong wind.
+# Kept separate from "wind" (hurricanes): different events, seasons, warning times and
+# investments (tornado shelters, hail-proof roofs/fleet cover vs. hurricane hardening).
+# NRI only: Open-Meteo has no hail or tornado variable (damaging gusts are already in "wind").
+nri_TRND  = { weight = 0.4, cap = 0.87 }   # NRI tornado events per year (most destructive to sites)
+nri_HAIL  = { weight = 0.3, cap = 8.17 }   # NRI hail events per year (roofs, trucks, trailers)
+nri_SWND  = { weight = 0.3, cap = 6.19 }   # NRI strong (thunderstorm) wind events per year
+
 # Overall (composite) score = weighted mean of the hazard sub-scores.
 # Equal weights: without cost data there is no basis to rank one hazard above another.
 [composite]
-winter = 0.25
-wind = 0.25
-flood = 0.25
-heat = 0.25
+winter = 0.2
+wind = 0.2
+flood = 0.2
+heat = 0.2
+storm = 0.2
