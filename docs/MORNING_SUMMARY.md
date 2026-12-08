@@ -4,13 +4,15 @@ Everything up to the Phase 3 cut line is built, merged into `main` and tested. B
 
 **Try it (2 minutes):**
 ```bash
-.venv\Scripts\python -m pytest                       # 67 tests, no network, synthetic DB
+.venv\Scripts\python -m pytest                       # 78 tests, no network, synthetic DB
 .venv\Scripts\uvicorn app.api:app --reload           # then open http://127.0.0.1:8000/
 .venv\Scripts\python -m app.cli                      # same agent in the terminal
 .venv\Scripts\python -m app.scoring                  # deterministic ranking table (no LLM)
 .venv\Scripts\python -m evals.run                    # agent eval (real API calls, ~$3-5, ~10 min)
 ```
-The real database (`data/risk.db`, gitignored) is already filled. To rebuild it: `python -m app.ingest` (~15-20 min, resumable).
+> ⚠️ **Your Anthropic API credit ran out at ~02:52** during the final eval run (`400: credit balance is too low`). The agent, CLI and UI need credit before the demo. Add credit at console.anthropic.com → Plans & Billing, then re-run `python -m evals.run`.
+
+The real database (`data/risk.db`, gitignored) is already filled: 50 hubs, 900 NRI rows, 108,100 daily weather rows (2021-01-01 → 2026-12-02). To rebuild it: `python -m app.ingest` (~15-20 min, resumable).
 
 ## 1. Done / not done per task
 
@@ -27,7 +29,7 @@ The real database (`data/risk.db`, gitignored) is already filled. To rebuild it:
 | T16-T17 API + chat UI (lane D) | ✅ done (UI not seen in a browser) | 10 tests; please open the UI once |
 | T18 Merge + end-to-end | ✅ done | all four lanes merged; real-agent checks through the HTTP API passed |
 | T19 Robustness tests | ✅ done | `tests/test_robustness.py`: unknown hub, tool crash, missing session id, LLM unreachable -> 502 |
-| T20 Eval set + runner | ✅ done | 21 cases; results in section 5 |
+| T20 Eval set + runner | ✅ done, **final full run incomplete** | 21 cases; the API credit ran out during the last run (section 5) |
 | T21-T28 | ⏸ not started | after the cut line, as agreed |
 
 ## 2. Autonomous decisions for your review
@@ -53,6 +55,7 @@ All are in `docs/DECISIONS.md` with alternatives and reasons, status "made overn
 - **Sessions** are in memory and lost on restart (by design, D6). There's no per-session lock (D-7).
 - **UI and board were never opened in a browser** (no background server allowed overnight). JS syntax and HTML serving were checked automatically.
 - **Eval "no made-up numbers" check** allows numbers from tools, user messages and the system prompt, plus differences of two such numbers and small integers 0-10. Unit conversions (°C->°F) would be flagged on purpose.
+- **Live forecast dates (fixed):** lane A's client compared dates against UTC, so on a US evening tomorrow's forecast counted as past weather. Fixed to use each hub's local date (A-7), and the snapshot was re-recorded.
 - **Worktrees:** the automatic worktree isolation failed (it nests worktrees inside the repo), so I created sibling worktrees in `C:/Users/Lenovo/Documents/Matan/Work/moveo-worktrees/`. They're merged and can be deleted (`git worktree remove`).
 
 ## 4. What to read first (in order)
@@ -67,4 +70,22 @@ All are in `docs/DECISIONS.md` with alternatives and reasons, status "made overn
 9. `app/ingest/*`, `app/openmeteo.py`: data loading (least interview-critical).
 
 ## 5. Eval results
-EVAL_RESULTS_PLACEHOLDER
+Model `claude-opus-5-5`, effort medium; live tools in replay mode (`evals/fixtures/openmeteo_snapshot.json`, recorded 2026-12-08).
+Result files: `evals/results/`.
+
+**Final full run (02:52), before the credit ran out:** 15 of the 21 cases ran, and **14 of those 15 passed every check** (94/95 checks). The other 6 cases failed only with "credit balance too low".
+- Passed: all 4 ranking, all 3 comparison, all 3 historical stat, all 3 "why", and the forecast case.
+- The one failure, `recent-week` / no_made_up_numbers: the answer said "the other 40 hubs had none" (50 - 10). That's correct arithmetic the checker didn't allow. **The checker is now fixed**; it allows simple arithmetic on grounded numbers and small counts.
+
+**Earlier runs that covered the 6 cases cut off above:**
+- 02:48 run (13 cases): `followup-heat`, `oos-poem` and turn 1 of `followup-top-winter-why` passed. Turn 2 "failed" only because it reused turn-1 data instead of calling a tool. That expectation was wrong and has been removed (the truth check passed).
+- 02:3x debug run: `oos-stock` was flagged for "16" (from the system prompt's "up to 16 days ahead"), and `unknown-hub` was flagged because the agent found out via `list_hubs` instead of a tool error. The agent was right in both; both checks are fixed.
+- `followup-snow-chicago` never ran against the real DB. Lane C ran the same conversation live on the fixture DB and it answered correctly (3.3%, then 2.2% for Chicago).
+
+**Never failed:** schema (structured outputs held 100%), expected tools + arguments, ground truth vs DB, assumptions present.
+
+**To do once credit is added:** `python -m evals.run` (≈ $3-5, ~10 min) for one clean run of all 21 cases after the checker fixes.
+
+**Manual end-to-end checks done (real model, real DB):**
+- "Compare Miami and Houston (hurricane & flood)" + a follow-up: Miami higher on wind (64.0 vs 47.3), Houston higher on flood. The follow-up was answered from context without new tool calls.
+- The Midwest winter question + "Why is the top one so exposed?" through the HTTP API: same session kept, and the answer explained the score components.

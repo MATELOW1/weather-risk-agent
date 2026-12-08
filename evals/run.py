@@ -162,7 +162,9 @@ def grounded_number(x: float, grounded: list[float]) -> bool:
         return True
     if any(close(x, g) for g in grounded):
         return True
-    return any(close(x, abs(a - b)) for i, a in enumerate(grounded) for b in grounded[i + 1:])
+    # Simple arithmetic on grounded numbers is allowed, e.g. "the other 40 hubs" = 50 - 10.
+    pool = grounded + list(range(11))
+    return any(close(x, abs(a - b)) for i, a in enumerate(pool) for b in pool[i + 1:])
 
 
 def args_match(got: dict, want: dict) -> bool:

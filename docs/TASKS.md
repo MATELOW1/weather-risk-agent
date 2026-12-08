@@ -4,11 +4,13 @@ Lanes: M = main session · A = data · B = scoring · C = agent · D = API/UI.
 View as a board: `python -m http.server 8001` in the repo root, then open http://localhost:8001/docs/board.html
 
 ## Todo
-- T18 [M] Merge, real ingest, end-to-end check
-- T19 [M] API & robustness tests
 
 ## In progress
+
+## Done
 - T20 [M] Eval set + runner
+- T19 [M] API & robustness tests
+- T18 [M] Merge, real ingest, end-to-end check
 - T15 [C] CLI REPL
 - T14 [C] Agent loop + prompt
 - T13 [C] 8 tools
@@ -16,8 +18,6 @@ View as a board: `python -m http.server 8001` in the repo root, then open http:/
 - T08 [A] NRI load (ArcGIS)
 - T07 [A] Open-Meteo archive ingest (resumable)
 - T06 [A] Seed hubs + county FIPS
-
-## Done
 - T17 [D] Chat UI
 - T16 [D] FastAPI endpoints
 - T12 [B] Scoring tests
