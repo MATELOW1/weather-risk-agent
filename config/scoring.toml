@@ -31,8 +31,8 @@ any_precip_mm = 1.0       # a "wet day" = at least 1 mm
 #   hazard score = sum(weight * normalised)      (weights in a hazard sum to 1)
 # Observed inputs are average disruption days per year (from Open-Meteo).
 # nri_* inputs are FEMA National Risk Index annualized frequencies (events/year)
-# for the hub's county; their caps are the national 95th percentile across all
-# ~3,200 US counties (NRI December 2025), so a cap means "top 5% of the US".
+# for the hub's county; their caps are the national 95th percentile (inland flood: 99th) across all
+# ~3,200 US counties (NRI December 2025), so a cap means "top 5% (top 1%) of the US".
 # Observed-weather caps were calibrated ONCE against the 2021-2025 data of our metros (roughly
 # the highest value seen, so the most exposed hub is near 100 without many hubs saturating),
 # then fixed: they do not move when hubs are added. Calibration notes next to each cap.
@@ -50,7 +50,8 @@ nri_HRCN  = { weight = 0.6, cap = 0.25 }   # NRI hurricane events per year
 
 [hazards.flood]
 rain_days = { weight = 0.5, cap = 5.0 }    # heavy-rain days per year (Gulf Coast ~4)
-nri_IFLD  = { weight = 0.25, cap = 3.5 }   # NRI inland flooding events per year
+nri_IFLD  = { weight = 0.25, cap = 5.64 }  # NRI inland flooding events per year. National 99th pct, not 95th:
+                                           # at 3.5 (95th) 21 of 50 hubs hit the cap (big metro counties)
 nri_CFLD  = { weight = 0.25, cap = 4.8 }   # NRI coastal flooding events per year
 
 [hazards.heat]

@@ -32,3 +32,4 @@ View as a board: `python -m http.server 8001` in the repo root, then open http:/
 ## Later (after the cut line, not tonight)
 - T21 ARCHITECTURE.md · T22 README · T23 AI session export
 - T24 Voice · T25 Financial-loss model · T26 Risk-change alerts · T27 Session TTL · T28 Deploy
+- T29 Rule-based confidence (code lowers it on tool errors, partial-year caveats, capped inputs) · T30 `weather_stat` date ranges (start/end date or last N days, e.g. "last 12 months")
