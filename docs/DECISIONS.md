@@ -38,3 +38,17 @@ Every design decision, the alternatives considered, and why.
 | N7 | Hub ids are slugs (`denver`, `portland-or`); tools accept id or name, case-insensitive; the two Portlands are named "Portland (ME)" / "Portland (OR)" | Numeric ids | Readable in tool calls and logs | made overnight — needs review |
 | N8 | Score window = full years 2021-2025; 2026 year-to-date is stored too (for "this year" stats) but not scored; averages divide by years that actually have data | Rolling last 5×365 days | Calendar years are easy to explain; partial years would bias averages | made overnight — needs review |
 | N9 | Refusals (`stop_reason == "refusal"`) handled with a polite fallback answer; the API's beta server-side fallback models are not enabled | Enable `fallbacks` beta | Very unlikely for weather questions; keeps the loop simple. Easy to enable later | made overnight — needs review |
+
+### Made overnight by sub-agents — needs review
+
+**Lane D (API + UI)**
+
+| # | Decision | Alternatives considered | Reason | Status |
+|---|---|---|---|---|
+| D-1 | Blank/whitespace message -> HTTP 400 (checked in the endpoint) | Pydantic `min_length` (422) | Whitespace-only needs a strip check anyway | made overnight — needs review |
+| D-2 | Any agent exception -> HTTP 502 "The agent failed to answer: ..." | Catch RuntimeError only | UI always gets a readable error, never a bare 500 | made overnight — needs review |
+| D-3 | New SQLite connection per request for /hubs and /scores | Shared connection; FastAPI dependency | Simplest to explain | made overnight — needs review |
+| D-4 | `/scores?region=` (empty) = all regions; unknown hazard/region -> 400 | Reject empty | The spec example used an empty `region=` | made overnight — needs review |
+| D-5 | UI renders model output with `textContent`, never `innerHTML` | innerHTML | Model/tool text can't inject HTML into the page | made overnight — needs review |
+| D-6 | Example questions send immediately on click; Send disabled while a request runs | Fill input only; queue messages | One click demos the flow; avoids session races | made overnight — needs review |
+| D-7 | In-memory sessions are not locked: two simultaneous requests on the SAME session could race | Per-session lock | One analyst per session; acceptable for the demo | made overnight — needs review |
