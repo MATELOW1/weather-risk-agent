@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<!--
+  Chat UI for the Weather Risk Intelligence Agent.
+  One file, vanilla JS + inline CSS, no libraries and no build step (decision D10).
+  It only talks to the API: POST /chat with {message, session_id} and renders the ChatResponse.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weather Risk Intelligence Agent</title>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; background: #f4f6f8; color: #1f2933; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; height: 100vh; box-sizing: border-box; }
+  header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  h1 { margin: 0; font-size: 1.4rem; }
+  .subtitle { margin: 4px 0 8px; color: #52606d; font-size: 0.9rem; }
+  .examples { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .examples button { background: #e4ecf7; border: 1px solid #c4d3ea; border-radius: 14px; padding: 4px 10px; font-size: 0.8rem; cursor: pointer; }
+  #log { flex: 1; overflow-y: auto; padding: 8px; background: #fff; border: 1px solid #d9e2ec; border-radius: 8px; }
+  .msg { margin: 8px 0; padding: 10px 12px; border-radius: 8px; max-width: 85%; line-height: 1.4; }
+  .user { background: #2563eb; color: #fff; margin-left: auto; white-space: pre-wrap; }
+  .agent { background: #f0f4f8; border: 1px solid #d9e2ec; }
+  .agent .text { white-space: pre-wrap; }
+  .error { background: #fde8e8; color: #9b1c1c; border: 1px solid #f8b4b4; }
+  .badge { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 0.75rem; color: #fff; margin-bottom: 6px; }
+  .badge.high { background: #16a34a; } .badge.medium { background: #d97706; } .badge.low { background: #dc2626; }
+  table { border-collapse: collapse; margin: 8px 0; font-size: 0.85rem; }
+  th, td { border: 1px solid #d9e2ec; padding: 3px 8px; text-align: left; }
+  th { background: #e4e7eb; }
+  h4 { margin: 10px 0 4px; font-size: 0.85rem; }
+  ul { margin: 0; padding-left: 20px; font-size: 0.85rem; }
+  /* System notes are styled differently on purpose: they come from our code, not from the AI (D12). */
+  .system-notes { background: #e5e7eb; border: 1px dashed #9aa5b1; border-radius: 6px; padding: 6px 10px; margin-top: 8px; font-size: 0.85rem; }
+  details { margin-top: 8px; font-size: 0.85rem; }
+  pre { background: #fff; border: 1px solid #d9e2ec; padding: 6px; overflow-x: auto; font-size: 0.75rem; margin: 2px 0 6px; }
+  form { display: flex; gap: 8px; margin-top: 8px; }
+  #input { flex: 1; padding: 10px; font-size: 1rem; border: 1px solid #9aa5b1; border-radius: 6px; }
+  form button, #newChat { padding: 8px 14px; border-radius: 6px; border: 1px solid #2563eb; background: #2563eb; color: #fff; cursor: pointer; }
+  #newChat { background: #fff; color: #2563eb; }
+  button:disabled { opacity: 0.5; cursor: wait; }
+  #loading { color: #52606d; font-style: italic; font-size: 0.9rem; margin-top: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Weather Risk Intelligence Agent</h1>
+      <p class="subtitle">Ask about weather disruption risk for our US distribution hubs, answered from historical, forecast and FEMA data.</p>
+    </div>
+    <button id="newChat" type="button">New chat</button>
+  </header>
+
+  <!-- Example questions from the assignment: clicking one sends it. -->
+  <div class="examples" id="examples"></div>
+
+  <div id="log"></div>
+  <div id="loading" hidden>Agent is thinking (it may call several data tools)...</div>
+
+  <form id="form">
+    <input id="input" placeholder="Ask a question about hub weather risk..." autocomplete="off">
+    <!-- FUTURE (bonus task): voice input button goes here, using the browser's Web Speech API (D10). -->
+    <button id="send" type="submit">Send</button>
+  </form>
+</div>
+
+<script>
+const EXAMPLES = [
+  "Which hubs in the Midwest are most exposed to winter disruption?",
+  "Compare Miami and Houston in terms of hurricane and flood exposure.",
+  "What percentage of days in Denver last year had snowfall?",
+  "Why is the Dallas hub's weather disruption risk high?",
+];
+
+// The server keeps the conversation; we only remember which session we are in.
+// null = no session yet, the server creates one on the first message.
+let sessionId = null;
+
+const log = document.getElementById("log");
+const input = document.getElementById("input");
+const sendBtn = document.getElementById("send");
+const loading = document.getElementById("loading");
+
+// Small helper: create an element with optional class and text.
+// textContent (never innerHTML) so model/tool text can't inject HTML into the page.
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+function addBubble(node) {
+  log.appendChild(node);
+  log.scrollTop = log.scrollHeight;  // keep the newest message in view
+}
+
+// Render one ChatResponse: answer, confidence, key figures, assumptions, system notes, tools.
+function renderAgent(data) {
+  const a = data.answer;
+  const box = el("div", "msg agent");
+  box.appendChild(el("span", "badge " + a.confidence, "confidence: " + a.confidence));
+  box.appendChild(el("div", "text", a.answer));
+
+  if (a.key_figures.length) {
+    const table = el("table");
+    const head = el("tr");
+    ["Figure", "Value", "Unit"].forEach(h => head.appendChild(el("th", null, h)));
+    table.appendChild(head);
+    a.key_figures.forEach(f => {
+      const row = el("tr");
+      [f.label, f.value, f.unit].forEach(v => row.appendChild(el("td", null, String(v))));
+      table.appendChild(row);
+    });
+    box.appendChild(table);
+  }
+
+  if (a.assumptions.length) {
+    box.appendChild(el("h4", null, "Assumptions (AI)"));
+    const ul = el("ul");
+    a.assumptions.forEach(s => ul.appendChild(el("li", null, s)));
+    box.appendChild(ul);
+  }
+
+  // Caveats collected by our code from tool results, kept apart from what the AI wrote (D12).
+  if (data.data_caveats.length) {
+    const notes = el("div", "system-notes");
+    notes.appendChild(el("h4", null, "System data notes (not AI-generated)"));
+    const ul = el("ul");
+    data.data_caveats.forEach(s => ul.appendChild(el("li", null, s)));
+    notes.appendChild(ul);
+    box.appendChild(notes);
+  }
+
+  // Evidence: which tools ran and with which input (collapsed by default).
+  const details = el("details");
+  details.appendChild(el("summary", null, "Tools used (" + data.tool_calls.length + ")"));
+  data.tool_calls.forEach(t => {
+    details.appendChild(el("div", null, t.name));
+    details.appendChild(el("pre", null, JSON.stringify(t.input, null, 2)));
+  });
+  box.appendChild(details);
+
+  addBubble(box);
+}
+
+function setBusy(busy) {
+  sendBtn.disabled = busy;
+  loading.hidden = !busy;
+}
+
+async function send(message) {
+  message = message.trim();
+  if (!message || sendBtn.disabled) return;
+  addBubble(el("div", "msg user", message));
+  input.value = "";
+  setBusy(true);
+  try {
+    const res = await fetch("/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: message, session_id: sessionId }),
+    });
+    const data = await res.json();
+    // FastAPI errors look like {"detail": "..."} (or a list of validation errors).
+    if (!res.ok) throw new Error(typeof data.detail === "string" ? data.detail : JSON.stringify(data.detail));
+    sessionId = data.session_id;  // reuse it so follow-up questions keep their context
+    renderAgent(data);
+  } catch (err) {
+    addBubble(el("div", "msg error", "Error: " + err.message));
+  } finally {
+    setBusy(false);
+    input.focus();
+  }
+}
+
+// Submitting the form covers both the Send button and the Enter key.
+document.getElementById("form").addEventListener("submit", e => {
+  e.preventDefault();
+  send(input.value);
+});
+
+// New chat: forget the session id so the server starts a fresh conversation.
+document.getElementById("newChat").addEventListener("click", () => {
+  sessionId = null;
+  log.innerHTML = "";
+  input.focus();
+});
+
+EXAMPLES.forEach(q => {
+  const b = el("button", null, q);
+  b.type = "button";
+  b.addEventListener("click", () => send(q));
+  document.getElementById("examples").appendChild(b);
+});
+</script>
+</body>
+</html>
