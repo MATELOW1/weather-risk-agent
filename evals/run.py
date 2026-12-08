@@ -30,6 +30,7 @@ if "--live" not in sys.argv:
     os.environ.setdefault("OPENMETEO_REPLAY", str(ROOT / "evals" / "fixtures" / "openmeteo_snapshot.json"))
 
 from app import agent, db, metrics, scoring, tools  # noqa: E402
+from app.prompts import system_prompt  # noqa: E402
 from app.schemas import FinalAnswer  # noqa: E402
 
 PLACEHOLDER_ASSUMPTION = agent.NO_ASSUMPTIONS        # code-added when the model gave none
@@ -144,9 +145,10 @@ def check_turn(turn: dict, res, grounded: list[float]) -> list[tuple[str, bool, 
         out.append(("confidence", ans.confidence in turn["expect_confidence"], ans.confidence))
     if "expect_graceful_unknown_hub" in turn:
         bad = turn["expect_graceful_unknown_hub"]
-        tool_error = any("error" in c.output for c in calls)
-        ok = bad not in refs and (tool_error or not calls) and bad in ans.answer.lower()
-        out.append(("graceful_unknown_hub", ok, f"tool_error={tool_error}, refs={sorted(refs)}"))
+        # Graceful = says the hub isn't ours and doesn't pretend to have data for it.
+        # (It may find this out from a tool error or from list_hubs; both are fine.)
+        ok = bad not in refs and bad in ans.answer.lower()
+        out.append(("graceful_unknown_hub", ok, f"refs={sorted(refs)}"))
 
     # Ground-truth checks (computed from the data now).
     for kind, spec in turn.get("truth", {}).items():
@@ -219,7 +221,9 @@ def truth_check(kind: str, spec: dict, ans: FinalAnswer, refs: set[str]) -> tupl
 
 # ---------------------------------------------------------------- runner
 def run_case(case: dict) -> list[dict]:
-    history, grounded, rows = [], [], []
+    # Numbers the agent may use: its own instructions (e.g. "50 hubs", "16 days"), the user's
+    # messages, and every tool input/output so far in the session.
+    history, grounded, rows = [], numbers_in(system_prompt()), []
     for i, turn in enumerate(case["turns"], 1):
         grounded += numbers_in(turn["message"])
         t0 = time.time()
