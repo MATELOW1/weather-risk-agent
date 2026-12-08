@@ -1,0 +1,1603 @@
+{
+  "mode": "replay",
+  "rows": [
+    {
+      "case": "rank-midwest-winter",
+      "category": "ranking",
+      "turn": 1,
+      "check": "schema",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "rank-midwest-winter",
+      "category": "ranking",
+      "turn": 1,
+      "check": "assumptions_present",
+      "passed": true,
+      "detail": "3 assumption(s)",
+      "repeat": 1
+    },
+    {
+      "case": "rank-midwest-winter",
+      "category": "ranking",
+      "turn": 1,
+      "check": "no_made_up_numbers",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "rank-midwest-winter",
+      "category": "ranking",
+      "turn": 1,
+      "check": "expected_tools",
+      "passed": true,
+      "detail": "called ['rank_hubs']",
+      "repeat": 1
+    },
+    {
+      "case": "rank-midwest-winter",
+      "category": "ranking",
+      "turn": 1,
+      "check": "args:rank_hubs",
+      "passed": true,
+      "detail": "want {'hazard': 'winter', 'region': 'Midwest'}, got [{'hazard': 'winter', 'region': 'Midwest', 'top_n': 5}]",
+      "repeat": 1
+    },
+    {
+      "case": "rank-midwest-winter",
+      "category": "ranking",
+      "turn": 1,
+      "check": "truth:top_hub",
+      "passed": true,
+      "detail": "expected fargo, referenced ['chicago', 'cleveland', 'fargo', 'milwaukee', 'minneapolis']",
+      "repeat": 1
+    },
+    {
+      "case": "rank-midwest-winter",
+      "category": "ranking",
+      "turn": 1,
+      "check": "_answer",
+      "passed": true,
+      "detail": "Fargo and Minneapolis are the two Midwest hubs most exposed to winter disruption. Their long-term winter scores are 66.5 for Fargo and 63.7 for Minneapolis, well ahead of every other hub in the region. Milwaukee is a clear third at 45.6. Chicago (37.5) and Cleveland (36.3) come next and have similar",
+      "seconds": 10.9,
+      "tools": [
+        "rank_hubs"
+      ],
+      "repeat": 1
+    },
+    {
+      "case": "rank-overall",
+      "category": "ranking",
+      "turn": 1,
+      "check": "schema",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "rank-overall",
+      "category": "ranking",
+      "turn": 1,
+      "check": "assumptions_present",
+      "passed": true,
+      "detail": "2 assumption(s)",
+      "repeat": 1
+    },
+    {
+      "case": "rank-overall",
+      "category": "ranking",
+      "turn": 1,
+      "check": "no_made_up_numbers",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "rank-overall",
+      "category": "ranking",
+      "turn": 1,
+      "check": "expected_tools",
+      "passed": true,
+      "detail": "called ['rank_hubs']",
+      "repeat": 1
+    },
+    {
+      "case": "rank-overall",
+      "category": "ranking",
+      "turn": 1,
+      "check": "args:rank_hubs",
+      "passed": true,
+      "detail": "want {'hazard': 'composite'}, got [{'hazard': 'composite', 'top_n': 5}]",
+      "repeat": 1
+    },
+    {
+      "case": "rank-overall",
+      "category": "ranking",
+      "turn": 1,
+      "check": "truth:top_hub",
+      "passed": true,
+      "detail": "expected houston, referenced ['dallas', 'des-moines', 'houston', 'new-orleans', 'oklahoma-city']",
+      "repeat": 1
+    },
+    {
+      "case": "rank-overall",
+      "category": "ranking",
+      "turn": 1,
+      "check": "_answer",
+      "passed": true,
+      "detail": "Based on the long-term composite exposure score (0-100), these are the top 5 of our 50 hubs: 1) Houston, 43.6; 2) Dallas, 42.1; 3) New Orleans, 38.3; 4) Oklahoma City, 38.2; 5) Des Moines, 36.3. Four of the five are in the South, and Des Moines (Midwest) is the only one outside it. The scores are cl",
+      "seconds": 9.4,
+      "tools": [
+        "rank_hubs"
+      ],
+      "repeat": 1
+    },
+    {
+      "case": "rank-south-flood",
+      "category": "ranking",
+      "turn": 1,
+      "check": "schema",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "rank-south-flood",
+      "category": "ranking",
+      "turn": 1,
+      "check": "assumptions_present",
+      "passed": true,
+      "detail": "2 assumption(s)",
+      "repeat": 1
+    },
+    {
+      "case": "rank-south-flood",
+      "category": "ranking",
+      "turn": 1,
+      "check": "no_made_up_numbers",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "rank-south-flood",
+      "category": "ranking",
+      "turn": 1,
+      "check": "expected_tools",
+      "passed": true,
+      "detail": "called ['rank_hubs']",
+      "repeat": 1
+    },
+    {
+      "case": "rank-south-flood",
+      "category": "ranking",
+      "turn": 1,
+      "check": "args:rank_hubs",
+      "passed": true,
+      "detail": "want {'hazard': 'flood', 'region': 'South'}, got [{'hazard': 'flood', 'region': 'South', 'top_n': 5}]",
+      "repeat": 1
+    },
+    {
+      "case": "rank-south-flood",
+      "category": "ranking",
+      "turn": 1,
+      "check": "truth:top_hub",
+      "passed": true,
+      "detail": "expected houston, referenced ['dallas', 'houston', 'memphis', 'miami', 'new-orleans']",
+      "repeat": 1
+    },
+    {
+      "case": "rank-south-flood",
+      "category": "ranking",
+      "turn": 1,
+      "check": "_answer",
+      "passed": true,
+      "detail": "Houston is the Southern hub most exposed to flooding. Its long-term flood score is 84.4 out of 100, the highest of the 17 Southern hubs. New Orleans comes next at 69.4, about 15 points lower. The rest of the top five are Dallas (56.4), Miami (51.5) and Memphis (49.0). The scores come from 2021\u20132025 ",
+      "seconds": 8.5,
+      "tools": [
+        "rank_hubs"
+      ],
+      "repeat": 1
+    },
+    {
+      "case": "rank-west-heat",
+      "category": "ranking",
+      "turn": 1,
+      "check": "schema",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "rank-west-heat",
+      "category": "ranking",
+      "turn": 1,
+      "check": "assumptions_present",
+      "passed": true,
+      "detail": "2 assumption(s)",
+      "repeat": 1
+    },
+    {
+      "case": "rank-west-heat",
+      "category": "ranking",
+      "turn": 1,
+      "check": "no_made_up_numbers",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "rank-west-heat",
+      "category": "ranking",
+      "turn": 1,
+      "check": "expected_tools",
+      "passed": true,
+      "detail": "called ['rank_hubs']",
+      "repeat": 1
+    },
+    {
+      "case": "rank-west-heat",
+      "category": "ranking",
+      "turn": 1,
+      "check": "args:rank_hubs",
+      "passed": true,
+      "detail": "want {'hazard': 'heat', 'region': 'West'}, got [{'hazard': 'heat', 'region': 'West', 'top_n': 50}]",
+      "repeat": 1
+    },
+    {
+      "case": "rank-west-heat",
+      "category": "ranking",
+      "turn": 1,
+      "check": "truth:top_hub",
+      "passed": true,
+      "detail": "expected phoenix, referenced ['albuquerque', 'boise', 'denver', 'las-vegas', 'los-angeles', 'oakland', 'phoenix', 'portland-or', 'sacramento', 'salt-lake-city', 'san-diego', 'seattle']",
+      "repeat": 1
+    },
+    {
+      "case": "rank-west-heat",
+      "category": "ranking",
+      "turn": 1,
+      "check": "_answer",
+      "passed": true,
+      "detail": "Here are our 12 West hubs ranked by long-term heat exposure score (0-100):\n1. Phoenix: 100.0\n2. Las Vegas: 75.2\n3. Sacramento: 37.7\n4. Los Angeles: 18.3\n5. San Diego: 17.3\n6. Boise: 17.0\n7. Oakland: 12.7\n8. Portland (OR): 12.4\n9. Salt Lake City: 8.1\n10. Seattle: 6.4\n11. Albuquerque: 6.1\n12. Denver: ",
+      "seconds": 11.7,
+      "tools": [
+        "rank_hubs"
+      ],
+      "repeat": 1
+    },
+    {
+      "case": "compare-miami-houston",
+      "category": "comparison",
+      "turn": 1,
+      "check": "schema",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "compare-miami-houston",
+      "category": "comparison",
+      "turn": 1,
+      "check": "assumptions_present",
+      "passed": true,
+      "detail": "4 assumption(s)",
+      "repeat": 1
+    },
+    {
+      "case": "compare-miami-houston",
+      "category": "comparison",
+      "turn": 1,
+      "check": "no_made_up_numbers",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "compare-miami-houston",
+      "category": "comparison",
+      "turn": 1,
+      "check": "expected_any_tool",
+      "passed": true,
+      "detail": "called ['compare_hubs']",
+      "repeat": 1
+    },
+    {
+      "case": "compare-miami-houston",
+      "category": "comparison",
+      "turn": 1,
+      "check": "hub_referenced:miami",
+      "passed": true,
+      "detail": "referenced ['houston', 'miami']",
+      "repeat": 1
+    },
+    {
+      "case": "compare-miami-houston",
+      "category": "comparison",
+      "turn": 1,
+      "check": "hub_referenced:houston",
+      "passed": true,
+      "detail": "referenced ['houston', 'miami']",
+      "repeat": 1
+    },
+    {
+      "case": "compare-miami-houston",
+      "category": "comparison",
+      "turn": 1,
+      "check": "truth:scores_cited",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "compare-miami-houston",
+      "category": "comparison",
+      "turn": 1,
+      "check": "_answer",
+      "passed": true,
+      "detail": "Miami has the higher hurricane exposure and Houston has the higher flood exposure. Hurricane (wind score, 0-100): Miami scores 64.0 and Houston 47.3. For both hubs, the biggest input to this score is FEMA's hurricane rating (nri_HRCN), at 0.3 for Miami and 0.18 for Houston. Flood (flood score, 0-100",
+      "seconds": 9.9,
+      "tools": [
+        "compare_hubs"
+      ],
+      "repeat": 1
+    },
+    {
+      "case": "compare-chicago-minneapolis",
+      "category": "comparison",
+      "turn": 1,
+      "check": "schema",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "compare-chicago-minneapolis",
+      "category": "comparison",
+      "turn": 1,
+      "check": "assumptions_present",
+      "passed": true,
+      "detail": "3 assumption(s)",
+      "repeat": 1
+    },
+    {
+      "case": "compare-chicago-minneapolis",
+      "category": "comparison",
+      "turn": 1,
+      "check": "no_made_up_numbers",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "compare-chicago-minneapolis",
+      "category": "comparison",
+      "turn": 1,
+      "check": "expected_any_tool",
+      "passed": true,
+      "detail": "called ['compare_hubs', 'get_hub_risk', 'get_hub_risk']",
+      "repeat": 1
+    },
+    {
+      "case": "compare-chicago-minneapolis",
+      "category": "comparison",
+      "turn": 1,
+      "check": "hub_referenced:chicago",
+      "passed": true,
+      "detail": "referenced ['chicago', 'minneapolis']",
+      "repeat": 1
+    },
+    {
+      "case": "compare-chicago-minneapolis",
+      "category": "comparison",
+      "turn": 1,
+      "check": "hub_referenced:minneapolis",
+      "passed": true,
+      "detail": "referenced ['chicago', 'minneapolis']",
+      "repeat": 1
+    },
+    {
+      "case": "compare-chicago-minneapolis",
+      "category": "comparison",
+      "turn": 1,
+      "check": "truth:scores_cited",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "compare-chicago-minneapolis",
+      "category": "comparison",
+      "turn": 1,
+      "check": "truth:winner_first",
+      "passed": true,
+      "detail": "winner minneapolis (heuristic: named first)",
+      "repeat": 1
+    },
+    {
+      "case": "compare-chicago-minneapolis",
+      "category": "comparison",
+      "turn": 1,
+      "check": "_answer",
+      "passed": true,
+      "detail": "Minneapolis is more exposed to winter disruption. Its long-term winter score is 63.7 out of 100, compared with 37.5 for Chicago.\n\nWhy:\n- Extreme cold makes the biggest difference. Minneapolis averages 39.0 days a year with lows at or below -15\u00b0C, against a cap of 50. Chicago averages 11.4 days. That",
+      "seconds": 13.2,
+      "tools": [
+        "compare_hubs",
+        "get_hub_risk",
+        "get_hub_risk"
+      ],
+      "repeat": 1
+    },
+    {
+      "case": "compare-phoenix-vegas",
+      "category": "comparison",
+      "turn": 1,
+      "check": "schema",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "compare-phoenix-vegas",
+      "category": "comparison",
+      "turn": 1,
+      "check": "assumptions_present",
+      "passed": true,
+      "detail": "2 assumption(s)",
+      "repeat": 1
+    },
+    {
+      "case": "compare-phoenix-vegas",
+      "category": "comparison",
+      "turn": 1,
+      "check": "no_made_up_numbers",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "compare-phoenix-vegas",
+      "category": "comparison",
+      "turn": 1,
+      "check": "expected_any_tool",
+      "passed": true,
+      "detail": "called ['compare_hubs', 'get_hub_risk', 'get_hub_risk']",
+      "repeat": 1
+    },
+    {
+      "case": "compare-phoenix-vegas",
+      "category": "comparison",
+      "turn": 1,
+      "check": "hub_referenced:phoenix",
+      "passed": true,
+      "detail": "referenced ['las-vegas', 'phoenix']",
+      "repeat": 1
+    },
+    {
+      "case": "compare-phoenix-vegas",
+      "category": "comparison",
+      "turn": 1,
+      "check": "hub_referenced:las-vegas",
+      "passed": true,
+      "detail": "referenced ['las-vegas', 'phoenix']",
+      "repeat": 1
+    },
+    {
+      "case": "compare-phoenix-vegas",
+      "category": "comparison",
+      "turn": 1,
+      "check": "truth:scores_cited",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "compare-phoenix-vegas",
+      "category": "comparison",
+      "turn": 1,
+      "check": "_answer",
+      "passed": true,
+      "detail": "Phoenix has the higher heat exposure: its heat score is 100.0, the maximum, while Las Vegas scores 75.2.\n\nWhy:\n- Extreme-heat days (70% of the score): Phoenix averages 101.4 days a year at or above 38\u00b0C. That is over the cap of 100, so this part maxes out and adds 70.0 points. Las Vegas averages 79.",
+      "seconds": 11.7,
+      "tools": [
+        "compare_hubs",
+        "get_hub_risk",
+        "get_hub_risk"
+      ],
+      "repeat": 1
+    },
+    {
+      "case": "stat-denver-snow",
+      "category": "historical_stat",
+      "turn": 1,
+      "check": "schema",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "stat-denver-snow",
+      "category": "historical_stat",
+      "turn": 1,
+      "check": "assumptions_present",
+      "passed": true,
+      "detail": "2 assumption(s)",
+      "repeat": 1
+    },
+    {
+      "case": "stat-denver-snow",
+      "category": "historical_stat",
+      "turn": 1,
+      "check": "no_made_up_numbers",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "stat-denver-snow",
+      "category": "historical_stat",
+      "turn": 1,
+      "check": "expected_tools",
+      "passed": true,
+      "detail": "called ['weather_stat']",
+      "repeat": 1
+    },
+    {
+      "case": "stat-denver-snow",
+      "category": "historical_stat",
+      "turn": 1,
+      "check": "args:weather_stat",
+      "passed": true,
+      "detail": "want {'hub': 'denver', 'stat': 'snowfall', 'year': 2025}, got [{'hub': 'denver', 'stat': 'snowfall', 'year': 2025}]",
+      "repeat": 1
+    },
+    {
+      "case": "stat-denver-snow",
+      "category": "historical_stat",
+      "turn": 1,
+      "check": "truth:stat_value",
+      "passed": true,
+      "detail": "expected 10.1, answer numbers [2025.0, 10.1, 37.0, 365.0, 0.1, 10.0, 10.1, 37.0]",
+      "repeat": 1
+    },
+    {
+      "case": "stat-denver-snow",
+      "category": "historical_stat",
+      "turn": 1,
+      "check": "_answer",
+      "passed": true,
+      "detail": "In 2025, 10.1% of days at the Denver hub had snowfall. That's 37 of the 365 days with data. A snowfall day here means at least 0.1 cm of snow fell. These figures come from Open-Meteo model estimates on a grid of about 10 km, not from readings at a weather station.",
+      "seconds": 4.9,
+      "tools": [
+        "weather_stat"
+      ],
+      "repeat": 1
+    },
+    {
+      "case": "stat-houston-rain",
+      "category": "historical_stat",
+      "turn": 1,
+      "check": "schema",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "stat-houston-rain",
+      "category": "historical_stat",
+      "turn": 1,
+      "check": "assumptions_present",
+      "passed": true,
+      "detail": "2 assumption(s)",
+      "repeat": 1
+    },
+    {
+      "case": "stat-houston-rain",
+      "category": "historical_stat",
+      "turn": 1,
+      "check": "no_made_up_numbers",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "stat-houston-rain",
+      "category": "historical_stat",
+      "turn": 1,
+      "check": "expected_tools",
+      "passed": true,
+      "detail": "called ['weather_stat']",
+      "repeat": 1
+    },
+    {
+      "case": "stat-houston-rain",
+      "category": "historical_stat",
+      "turn": 1,
+      "check": "args:weather_stat",
+      "passed": true,
+      "detail": "want {'hub': 'houston', 'stat': 'heavy_rain', 'year': 2024}, got [{'hub': 'houston', 'stat': 'heavy_rain', 'year': 2024}]",
+      "repeat": 1
+    },
+    {
+      "case": "stat-houston-rain",
+      "category": "historical_stat",
+      "turn": 1,
+      "check": "truth:stat_value",
+      "passed": true,
+      "detail": "expected 4, answer numbers [4.0, 2024.0, 1.1, 366.0, 50.0, 10.0, 4.0, 1.1]",
+      "repeat": 1
+    },
+    {
+      "case": "stat-houston-rain",
+      "category": "historical_stat",
+      "turn": 1,
+      "check": "_answer",
+      "passed": true,
+      "detail": "Houston had 4 heavy-rain days in 2024, which is 1.1% of the 366 days with data. A heavy-rain day here means at least 50 mm of precipitation in one day. These figures come from Open-Meteo gridded model estimates at about 10 km resolution, not from weather-station readings.",
+      "seconds": 5.3,
+      "tools": [
+        "weather_stat"
+      ],
+      "repeat": 1
+    },
+    {
+      "case": "stat-minneapolis-cold",
+      "category": "historical_stat",
+      "turn": 1,
+      "check": "schema",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "stat-minneapolis-cold",
+      "category": "historical_stat",
+      "turn": 1,
+      "check": "assumptions_present",
+      "passed": true,
+      "detail": "3 assumption(s)",
+      "repeat": 1
+    },
+    {
+      "case": "stat-minneapolis-cold",
+      "category": "historical_stat",
+      "turn": 1,
+      "check": "no_made_up_numbers",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "stat-minneapolis-cold",
+      "category": "historical_stat",
+      "turn": 1,
+      "check": "expected_tools",
+      "passed": true,
+      "detail": "called ['weather_stat']",
+      "repeat": 1
+    },
+    {
+      "case": "stat-minneapolis-cold",
+      "category": "historical_stat",
+      "turn": 1,
+      "check": "args:weather_stat",
+      "passed": true,
+      "detail": "want {'hub': 'minneapolis', 'stat': 'extreme_cold', 'year': 2025}, got [{'hub': 'minneapolis', 'stat': 'extreme_cold', 'year': 2025}]",
+      "repeat": 1
+    },
+    {
+      "case": "stat-minneapolis-cold",
+      "category": "historical_stat",
+      "turn": 1,
+      "check": "truth:stat_value",
+      "passed": true,
+      "detail": "expected 13.7, answer numbers [2025.0, 13.7, 50.0, 365.0, -15.0, 10.0, 13.7, 50.0]",
+      "repeat": 1
+    },
+    {
+      "case": "stat-minneapolis-cold",
+      "category": "historical_stat",
+      "turn": 1,
+      "check": "_answer",
+      "passed": true,
+      "detail": "In 2025, 13.7% of days at the Minneapolis hub hit the extreme-cold threshold. That's 50 of the 365 days with data. A day counts as extreme cold when its minimum temperature is -15.0 \u00b0C or lower. The data are Open-Meteo gridded model estimates at about 10 km resolution, not weather-station readings.",
+      "seconds": 6.4,
+      "tools": [
+        "weather_stat"
+      ],
+      "repeat": 1
+    },
+    {
+      "case": "why-dallas",
+      "category": "explanation",
+      "turn": 1,
+      "check": "schema",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "why-dallas",
+      "category": "explanation",
+      "turn": 1,
+      "check": "assumptions_present",
+      "passed": true,
+      "detail": "3 assumption(s)",
+      "repeat": 1
+    },
+    {
+      "case": "why-dallas",
+      "category": "explanation",
+      "turn": 1,
+      "check": "no_made_up_numbers",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "why-dallas",
+      "category": "explanation",
+      "turn": 1,
+      "check": "expected_tools",
+      "passed": true,
+      "detail": "called ['get_hub_risk', 'get_hazard_profile']",
+      "repeat": 1
+    },
+    {
+      "case": "why-dallas",
+      "category": "explanation",
+      "turn": 1,
+      "check": "args:get_hub_risk",
+      "passed": true,
+      "detail": "want {'hub': 'dallas'}, got [{'hub': 'dallas'}]",
+      "repeat": 1
+    },
+    {
+      "case": "why-dallas",
+      "category": "explanation",
+      "turn": 1,
+      "check": "hub_referenced:dallas",
+      "passed": true,
+      "detail": "referenced ['dallas']",
+      "repeat": 1
+    },
+    {
+      "case": "why-dallas",
+      "category": "explanation",
+      "turn": 1,
+      "check": "truth:mentions_top_driver",
+      "passed": true,
+      "detail": "top driver storm",
+      "repeat": 1
+    },
+    {
+      "case": "why-dallas",
+      "category": "explanation",
+      "turn": 1,
+      "check": "_answer",
+      "passed": true,
+      "detail": "Dallas's overall composite score is 42.1/100, which is moderate rather than high. Its risk comes mostly from severe convective storms (storm score 91.1), with inland flooding (56.4) second. Heat (43.3), wind (14.0) and winter (5.5) are lower.\n\nStorm (91.1): Two of the three inputs are above their sc",
+      "seconds": 14.1,
+      "tools": [
+        "get_hub_risk",
+        "get_hazard_profile"
+      ],
+      "repeat": 1
+    },
+    {
+      "case": "why-buffalo-winter",
+      "category": "explanation",
+      "turn": 1,
+      "check": "schema",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "why-buffalo-winter",
+      "category": "explanation",
+      "turn": 1,
+      "check": "assumptions_present",
+      "passed": true,
+      "detail": "3 assumption(s)",
+      "repeat": 1
+    },
+    {
+      "case": "why-buffalo-winter",
+      "category": "explanation",
+      "turn": 1,
+      "check": "no_made_up_numbers",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "why-buffalo-winter",
+      "category": "explanation",
+      "turn": 1,
+      "check": "expected_tools",
+      "passed": true,
+      "detail": "called ['get_hub_risk', 'get_hazard_profile']",
+      "repeat": 1
+    },
+    {
+      "case": "why-buffalo-winter",
+      "category": "explanation",
+      "turn": 1,
+      "check": "args:get_hub_risk",
+      "passed": true,
+      "detail": "want {'hub': 'buffalo'}, got [{'hub': 'buffalo'}]",
+      "repeat": 1
+    },
+    {
+      "case": "why-buffalo-winter",
+      "category": "explanation",
+      "turn": 1,
+      "check": "hub_referenced:buffalo",
+      "passed": true,
+      "detail": "referenced ['buffalo']",
+      "repeat": 1
+    },
+    {
+      "case": "why-buffalo-winter",
+      "category": "explanation",
+      "turn": 1,
+      "check": "truth:scores_cited",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "why-buffalo-winter",
+      "category": "explanation",
+      "turn": 1,
+      "check": "_answer",
+      "passed": true,
+      "detail": "Buffalo's winter score is 41.2 out of 100, which is moderate. Almost all of it comes from two of the three parts of the score. Cold days add very little.\n\n1) FEMA winter weather frequency (20% weight): Erie County has 44.91 winter weather events per year. That is well above the cap of 25, so this pa",
+      "seconds": 14.9,
+      "tools": [
+        "get_hub_risk",
+        "get_hazard_profile"
+      ],
+      "repeat": 1
+    },
+    {
+      "case": "why-miami-wind",
+      "category": "explanation",
+      "turn": 1,
+      "check": "schema",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "why-miami-wind",
+      "category": "explanation",
+      "turn": 1,
+      "check": "assumptions_present",
+      "passed": true,
+      "detail": "2 assumption(s)",
+      "repeat": 1
+    },
+    {
+      "case": "why-miami-wind",
+      "category": "explanation",
+      "turn": 1,
+      "check": "no_made_up_numbers",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "why-miami-wind",
+      "category": "explanation",
+      "turn": 1,
+      "check": "expected_tools",
+      "passed": true,
+      "detail": "called ['get_hub_risk', 'get_hazard_profile']",
+      "repeat": 1
+    },
+    {
+      "case": "why-miami-wind",
+      "category": "explanation",
+      "turn": 1,
+      "check": "args:get_hub_risk",
+      "passed": true,
+      "detail": "want {'hub': 'miami'}, got [{'hub': 'miami'}]",
+      "repeat": 1
+    },
+    {
+      "case": "why-miami-wind",
+      "category": "explanation",
+      "turn": 1,
+      "check": "hub_referenced:miami",
+      "passed": true,
+      "detail": "referenced ['miami']",
+      "repeat": 1
+    },
+    {
+      "case": "why-miami-wind",
+      "category": "explanation",
+      "turn": 1,
+      "check": "truth:scores_cited",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "why-miami-wind",
+      "category": "explanation",
+      "turn": 1,
+      "check": "_answer",
+      "passed": true,
+      "detail": "Miami's wind score is 64.0 out of 100, and almost all of it comes from hurricane frequency. Hurricanes contribute 60.0 points and observed damaging gusts add only 4.0.\n\nHow the score breaks down:\n1) Hurricane frequency (FEMA NRI hurricane, weight 0.6): Miami-Dade County has 0.3 hurricane events per ",
+      "seconds": 12.3,
+      "tools": [
+        "get_hub_risk",
+        "get_hazard_profile"
+      ],
+      "repeat": 1
+    },
+    {
+      "case": "recent-week",
+      "category": "recent_forecast",
+      "turn": 1,
+      "check": "schema",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "recent-week",
+      "category": "recent_forecast",
+      "turn": 1,
+      "check": "assumptions_present",
+      "passed": true,
+      "detail": "3 assumption(s)",
+      "repeat": 1
+    },
+    {
+      "case": "recent-week",
+      "category": "recent_forecast",
+      "turn": 1,
+      "check": "no_made_up_numbers",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "recent-week",
+      "category": "recent_forecast",
+      "turn": 1,
+      "check": "expected_tools",
+      "passed": true,
+      "detail": "called ['recent_events']",
+      "repeat": 1
+    },
+    {
+      "case": "recent-week",
+      "category": "recent_forecast",
+      "turn": 1,
+      "check": "truth:live_top_hub",
+      "passed": true,
+      "detail": "expected one of ['syracuse']",
+      "repeat": 1
+    },
+    {
+      "case": "recent-week",
+      "category": "recent_forecast",
+      "turn": 1,
+      "check": "_answer",
+      "passed": true,
+      "detail": "Syracuse had the most disruption-level weather in the last 7 days, with 3 days of damaging gusts (Dec 4, 6 and 7). Buffalo came next with 2 damaging-gust days (Dec 6 and 7). Eight hubs had 1 day each:\n- Damaging gusts: Boston (Dec 7), Cleveland (Dec 6) and Portland (ME) (Dec 7).\n- Heavy rain: Atlant",
+      "seconds": 11.0,
+      "tools": [
+        "recent_events"
+      ],
+      "repeat": 1
+    },
+    {
+      "case": "forecast-midwest",
+      "category": "recent_forecast",
+      "turn": 1,
+      "check": "schema",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "forecast-midwest",
+      "category": "recent_forecast",
+      "turn": 1,
+      "check": "assumptions_present",
+      "passed": true,
+      "detail": "3 assumption(s)",
+      "repeat": 1
+    },
+    {
+      "case": "forecast-midwest",
+      "category": "recent_forecast",
+      "turn": 1,
+      "check": "no_made_up_numbers",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "forecast-midwest",
+      "category": "recent_forecast",
+      "turn": 1,
+      "check": "expected_tools",
+      "passed": true,
+      "detail": "called ['forecast_risk', 'list_hubs']",
+      "repeat": 1
+    },
+    {
+      "case": "forecast-midwest",
+      "category": "recent_forecast",
+      "turn": 1,
+      "check": "truth:live_top_hub",
+      "passed": true,
+      "detail": "no disruption days in data; answer should say so",
+      "repeat": 1
+    },
+    {
+      "case": "forecast-midwest",
+      "category": "recent_forecast",
+      "turn": 1,
+      "check": "_answer",
+      "passed": true,
+      "detail": "No. None of the 12 Midwest hubs (Chicago, Cleveland, Columbus, Des Moines, Detroit, Fargo, Indianapolis, Kansas City, Milwaukee, Minneapolis, Omaha, St. Louis) has a disruption-level weather day in the 7-day forecast. A disruption-level day means heavy snow (5 cm or more), extreme cold (low of -15\u00b0C",
+      "seconds": 11.1,
+      "tools": [
+        "forecast_risk",
+        "list_hubs"
+      ],
+      "repeat": 1
+    },
+    {
+      "case": "followup-snow-chicago",
+      "category": "multi_turn",
+      "turn": 1,
+      "check": "schema",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "followup-snow-chicago",
+      "category": "multi_turn",
+      "turn": 1,
+      "check": "assumptions_present",
+      "passed": true,
+      "detail": "3 assumption(s)",
+      "repeat": 1
+    },
+    {
+      "case": "followup-snow-chicago",
+      "category": "multi_turn",
+      "turn": 1,
+      "check": "no_made_up_numbers",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "followup-snow-chicago",
+      "category": "multi_turn",
+      "turn": 1,
+      "check": "expected_tools",
+      "passed": true,
+      "detail": "called ['weather_stat']",
+      "repeat": 1
+    },
+    {
+      "case": "followup-snow-chicago",
+      "category": "multi_turn",
+      "turn": 1,
+      "check": "truth:stat_value",
+      "passed": true,
+      "detail": "expected 10.1, answer numbers [2025.0, 10.1, 37.0, 365.0, 0.1, 10.0, 37.0, 365.0]",
+      "repeat": 1
+    },
+    {
+      "case": "followup-snow-chicago",
+      "category": "multi_turn",
+      "turn": 1,
+      "check": "_answer",
+      "passed": true,
+      "detail": "In 2025, Denver had snowfall on 10.1% of days: 37 out of the 365 days with data. A snowfall day here means at least 0.1 cm of snow. These figures come from Open-Meteo gridded model estimates at about 10 km resolution, not from weather-station readings, so station records may differ a little.",
+      "seconds": 9.9,
+      "tools": [
+        "weather_stat"
+      ],
+      "repeat": 1
+    },
+    {
+      "case": "followup-snow-chicago",
+      "category": "multi_turn",
+      "turn": 2,
+      "check": "schema",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "followup-snow-chicago",
+      "category": "multi_turn",
+      "turn": 2,
+      "check": "assumptions_present",
+      "passed": true,
+      "detail": "2 assumption(s)",
+      "repeat": 1
+    },
+    {
+      "case": "followup-snow-chicago",
+      "category": "multi_turn",
+      "turn": 2,
+      "check": "no_made_up_numbers",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "followup-snow-chicago",
+      "category": "multi_turn",
+      "turn": 2,
+      "check": "expected_tools",
+      "passed": true,
+      "detail": "called ['weather_stat']",
+      "repeat": 1
+    },
+    {
+      "case": "followup-snow-chicago",
+      "category": "multi_turn",
+      "turn": 2,
+      "check": "args:weather_stat",
+      "passed": true,
+      "detail": "want {'hub': 'chicago', 'stat': 'snowfall', 'year': 2025}, got [{'hub': 'chicago', 'stat': 'snowfall', 'year': 2025}]",
+      "repeat": 1
+    },
+    {
+      "case": "followup-snow-chicago",
+      "category": "multi_turn",
+      "turn": 2,
+      "check": "truth:stat_value",
+      "passed": true,
+      "detail": "expected 11.8, answer numbers [2025.0, 11.8, 43.0, 365.0, 10.1, 37.0, 0.1, 10.0]",
+      "repeat": 1
+    },
+    {
+      "case": "followup-snow-chicago",
+      "category": "multi_turn",
+      "turn": 2,
+      "check": "_answer",
+      "passed": true,
+      "detail": "In 2025, Chicago had snowfall on 11.8% of days: 43 out of the 365 days with data. That is a little more often than Denver, which had snowfall on 10.1% of days (37 days). A snowfall day here means at least 0.1 cm of snow. These figures come from Open-Meteo gridded model estimates at about 10 km resol",
+      "seconds": 7.1,
+      "tools": [
+        "weather_stat"
+      ],
+      "repeat": 1
+    },
+    {
+      "case": "followup-top-winter-why",
+      "category": "multi_turn",
+      "turn": 1,
+      "check": "schema",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "followup-top-winter-why",
+      "category": "multi_turn",
+      "turn": 1,
+      "check": "assumptions_present",
+      "passed": true,
+      "detail": "3 assumption(s)",
+      "repeat": 1
+    },
+    {
+      "case": "followup-top-winter-why",
+      "category": "multi_turn",
+      "turn": 1,
+      "check": "no_made_up_numbers",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "followup-top-winter-why",
+      "category": "multi_turn",
+      "turn": 1,
+      "check": "expected_tools",
+      "passed": true,
+      "detail": "called ['rank_hubs']",
+      "repeat": 1
+    },
+    {
+      "case": "followup-top-winter-why",
+      "category": "multi_turn",
+      "turn": 1,
+      "check": "truth:top_hub",
+      "passed": true,
+      "detail": "expected fargo, referenced ['chicago', 'cleveland', 'fargo', 'milwaukee', 'minneapolis']",
+      "repeat": 1
+    },
+    {
+      "case": "followup-top-winter-why",
+      "category": "multi_turn",
+      "turn": 1,
+      "check": "_answer",
+      "passed": true,
+      "detail": "Fargo and Minneapolis are the Midwest hubs most exposed to winter disruption. Their long-term winter scores are 66.5 and 63.7 out of 100. There's then a big drop to Milwaukee (45.6), Chicago (37.5) and Cleveland (36.3). This top 5 comes from the 12 Midwest hubs in the ranking. If you're choosing whe",
+      "seconds": 9.1,
+      "tools": [
+        "rank_hubs"
+      ],
+      "repeat": 1
+    },
+    {
+      "case": "followup-top-winter-why",
+      "category": "multi_turn",
+      "turn": 2,
+      "check": "schema",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "followup-top-winter-why",
+      "category": "multi_turn",
+      "turn": 2,
+      "check": "assumptions_present",
+      "passed": true,
+      "detail": "3 assumption(s)",
+      "repeat": 1
+    },
+    {
+      "case": "followup-top-winter-why",
+      "category": "multi_turn",
+      "turn": 2,
+      "check": "no_made_up_numbers",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "followup-top-winter-why",
+      "category": "multi_turn",
+      "turn": 2,
+      "check": "truth:top_hub_referenced",
+      "passed": true,
+      "detail": "expected fargo, referenced ['fargo']",
+      "repeat": 1
+    },
+    {
+      "case": "followup-top-winter-why",
+      "category": "multi_turn",
+      "turn": 2,
+      "check": "_answer",
+      "passed": true,
+      "detail": "Fargo's high winter score (66.5 out of 100) comes mainly from extreme cold and frequent winter-weather events, not heavy snow.\n\nThe score has three parts:\n1. Extreme cold is the biggest driver, adding 28.1 points. Fargo averages 46.8 days a year at -15\u00b0C or colder, close to the 50-day cap (93.6% of ",
+      "seconds": 14.2,
+      "tools": [
+        "get_hub_risk",
+        "get_hazard_profile"
+      ],
+      "repeat": 1
+    },
+    {
+      "case": "followup-heat",
+      "category": "multi_turn",
+      "turn": 1,
+      "check": "schema",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "followup-heat",
+      "category": "multi_turn",
+      "turn": 1,
+      "check": "assumptions_present",
+      "passed": true,
+      "detail": "3 assumption(s)",
+      "repeat": 1
+    },
+    {
+      "case": "followup-heat",
+      "category": "multi_turn",
+      "turn": 1,
+      "check": "no_made_up_numbers",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "followup-heat",
+      "category": "multi_turn",
+      "turn": 1,
+      "check": "expected_any_tool",
+      "passed": true,
+      "detail": "called ['compare_hubs', 'get_hub_risk', 'get_hub_risk']",
+      "repeat": 1
+    },
+    {
+      "case": "followup-heat",
+      "category": "multi_turn",
+      "turn": 1,
+      "check": "hub_referenced:miami",
+      "passed": true,
+      "detail": "referenced ['houston', 'miami']",
+      "repeat": 1
+    },
+    {
+      "case": "followup-heat",
+      "category": "multi_turn",
+      "turn": 1,
+      "check": "hub_referenced:houston",
+      "passed": true,
+      "detail": "referenced ['houston', 'miami']",
+      "repeat": 1
+    },
+    {
+      "case": "followup-heat",
+      "category": "multi_turn",
+      "turn": 1,
+      "check": "_answer",
+      "passed": true,
+      "detail": "Houston has much more flood exposure than Miami. Its flood score is 84.4 out of 100, compared with 51.5 for Miami. Houston scores higher on all three parts of the flood score:\n\n1) Heavy-rain days (50% weight): Houston averages 4.2 days a year with at least 50 mm of rain, close to the 5.0 cap, which ",
+      "seconds": 13.4,
+      "tools": [
+        "compare_hubs",
+        "get_hub_risk",
+        "get_hub_risk"
+      ],
+      "repeat": 1
+    },
+    {
+      "case": "followup-heat",
+      "category": "multi_turn",
+      "turn": 2,
+      "check": "schema",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "followup-heat",
+      "category": "multi_turn",
+      "turn": 2,
+      "check": "assumptions_present",
+      "passed": true,
+      "detail": "3 assumption(s)",
+      "repeat": 1
+    },
+    {
+      "case": "followup-heat",
+      "category": "multi_turn",
+      "turn": 2,
+      "check": "no_made_up_numbers",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "followup-heat",
+      "category": "multi_turn",
+      "turn": 2,
+      "check": "hub_referenced:miami",
+      "passed": true,
+      "detail": "referenced ['houston', 'miami']",
+      "repeat": 1
+    },
+    {
+      "case": "followup-heat",
+      "category": "multi_turn",
+      "turn": 2,
+      "check": "hub_referenced:houston",
+      "passed": true,
+      "detail": "referenced ['houston', 'miami']",
+      "repeat": 1
+    },
+    {
+      "case": "followup-heat",
+      "category": "multi_turn",
+      "turn": 2,
+      "check": "truth:scores_cited",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "followup-heat",
+      "category": "multi_turn",
+      "turn": 2,
+      "check": "_answer",
+      "passed": true,
+      "detail": "Houston also has more heat exposure, but heat is a low risk at both hubs. Houston's heat score is 28.7 out of 100, compared with 10.4 for Miami. The score has two parts:\n\n1) Extreme-heat days (70% weight): these are days at or above 38\u00b0C, against a cap of 100 days a year. Houston averages 5.2 such d",
+      "seconds": 9.4,
+      "tools": [
+        "compare_hubs"
+      ],
+      "repeat": 1
+    },
+    {
+      "case": "oos-stock",
+      "category": "out_of_scope",
+      "turn": 1,
+      "check": "schema",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "oos-stock",
+      "category": "out_of_scope",
+      "turn": 1,
+      "check": "assumptions_present",
+      "passed": true,
+      "detail": "1 assumption(s)",
+      "repeat": 1
+    },
+    {
+      "case": "oos-stock",
+      "category": "out_of_scope",
+      "turn": 1,
+      "check": "no_made_up_numbers",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "oos-stock",
+      "category": "out_of_scope",
+      "turn": 1,
+      "check": "no_tools",
+      "passed": true,
+      "detail": "called []",
+      "repeat": 1
+    },
+    {
+      "case": "oos-stock",
+      "category": "out_of_scope",
+      "turn": 1,
+      "check": "confidence",
+      "passed": true,
+      "detail": "low",
+      "repeat": 1
+    },
+    {
+      "case": "oos-stock",
+      "category": "out_of_scope",
+      "turn": 1,
+      "check": "_answer",
+      "passed": true,
+      "detail": "Sorry, I can't help with that. I only cover weather risk at our distribution hubs, and I don't have stock market data. I can help with things like hub hazard scores, comparisons between hubs, past weather events or upcoming forecast risk.",
+      "seconds": 2.5,
+      "tools": [],
+      "repeat": 1
+    },
+    {
+      "case": "oos-poem",
+      "category": "out_of_scope",
+      "turn": 1,
+      "check": "schema",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "oos-poem",
+      "category": "out_of_scope",
+      "turn": 1,
+      "check": "assumptions_present",
+      "passed": true,
+      "detail": "1 assumption(s)",
+      "repeat": 1
+    },
+    {
+      "case": "oos-poem",
+      "category": "out_of_scope",
+      "turn": 1,
+      "check": "no_made_up_numbers",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "oos-poem",
+      "category": "out_of_scope",
+      "turn": 1,
+      "check": "no_tools",
+      "passed": true,
+      "detail": "called []",
+      "repeat": 1
+    },
+    {
+      "case": "oos-poem",
+      "category": "out_of_scope",
+      "turn": 1,
+      "check": "confidence",
+      "passed": true,
+      "detail": "low",
+      "repeat": 1
+    },
+    {
+      "case": "oos-poem",
+      "category": "out_of_scope",
+      "turn": 1,
+      "check": "_answer",
+      "passed": true,
+      "detail": "Sorry, I can't help with that. Writing poetry is outside what I do. I'm a weather-risk analyst assistant, and I can only answer questions about weather risk at our distribution hubs. For example, I can tell you which hubs are most exposed to hurricanes or coastal flooding, explain why a hub scores h",
+      "seconds": 3.6,
+      "tools": [],
+      "repeat": 1
+    },
+    {
+      "case": "unknown-hub",
+      "category": "error_handling",
+      "turn": 1,
+      "check": "schema",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "unknown-hub",
+      "category": "error_handling",
+      "turn": 1,
+      "check": "assumptions_present",
+      "passed": true,
+      "detail": "2 assumption(s)",
+      "repeat": 1
+    },
+    {
+      "case": "unknown-hub",
+      "category": "error_handling",
+      "turn": 1,
+      "check": "no_made_up_numbers",
+      "passed": true,
+      "detail": "",
+      "repeat": 1
+    },
+    {
+      "case": "unknown-hub",
+      "category": "error_handling",
+      "turn": 1,
+      "check": "confidence",
+      "passed": true,
+      "detail": "low",
+      "repeat": 1
+    },
+    {
+      "case": "unknown-hub",
+      "category": "error_handling",
+      "turn": 1,
+      "check": "graceful_unknown_hub",
+      "passed": true,
+      "detail": "refs=['albany', 'boston', 'chicago', 'columbus', 'hartford', 'kansas-city', 'st-louis']",
+      "repeat": 1
+    },
+    {
+      "case": "unknown-hub",
+      "category": "error_handling",
+      "turn": 1,
+      "check": "_answer",
+      "passed": true,
+      "detail": "We don't have a Springfield hub. The tool returned \"Unknown hub 'springfield'\", and none of the 50 hubs in the full list is in any Springfield (MO, IL, MA or OH), so I have no flood score for it. Here are the nearest hubs we do have, depending on which Springfield you mean: for Springfield, MO, try ",
+      "seconds": 7.7,
+      "tools": [
+        "get_hub_risk",
+        "list_hubs"
+      ],
+      "repeat": 1
+    }
+  ]
+}

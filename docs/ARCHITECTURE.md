@@ -221,7 +221,9 @@ Live-weather cases replay a recorded API response
 (`evals/fixtures/openmeteo_snapshot.json`), so their expected answers stay fixed. `--live`
 runs them against the real API.
 
-Last full run, before the storm hazard was added: 142/142 checks.
+**Latest full run (2026-12-08, 5 hazards incl. storm): 24/24 turns and 142/142 checks passed,
+with no made-up numbers in any turn.** All three "why" cases called `get_hazard_profile`.
+Report: [`evals/results/full-run-5-hazards.json`](../evals/results/full-run-5-hazards.json).
 
 ---
 
