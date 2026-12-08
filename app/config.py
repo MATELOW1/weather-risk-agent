@@ -19,5 +19,5 @@ DB_PATH = Path(os.getenv("RISK_DB", ROOT / "data" / "risk.db"))
 
 MODEL = os.getenv("RISK_MODEL", "claude-opus-5-5")
 
-HAZARDS = list(CFG["composite"])        # ["winter", "wind", "flood", "heat"]
+HAZARDS = list(CFG["composite"])        # ["winter", "wind", "flood", "heat", "storm"]
 REGIONS = ["Northeast", "Midwest", "South", "West"]  # US Census regions
