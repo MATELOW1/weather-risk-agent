@@ -1,0 +1,9 @@
+{
+ "denver": [
+  {"date": "2026-12-07", "snowfall_cm": 2.5, "precip_mm": 3.0, "gust_max_kmh": 45.0, "tmin_c": -8.0, "tmax_c": 1.0, "is_forecast": false},
+  {"date": "2026-12-09", "snowfall_cm": 0.0, "precip_mm": 0.0, "gust_max_kmh": 20.0, "tmin_c": -3.0, "tmax_c": 6.0, "is_forecast": true}
+ ],
+ "miami": [
+  {"date": "2026-12-07", "snowfall_cm": 0.0, "precip_mm": 1.1, "gust_max_kmh": 21.0, "tmin_c": 23.6, "tmax_c": 28.0, "is_forecast": false}
+ ]
+}
