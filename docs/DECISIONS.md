@@ -52,3 +52,15 @@ Every design decision, the alternatives considered, and why.
 | D-5 | UI renders model output with `textContent`, never `innerHTML` | innerHTML | Model/tool text can't inject HTML into the page | made overnight — needs review |
 | D-6 | Example questions send immediately on click; Send disabled while a request runs | Fill input only; queue messages | One click demos the flow; avoids session races | made overnight — needs review |
 | D-7 | In-memory sessions are not locked: two simultaneous requests on the SAME session could race | Per-session lock | One analyst per session; acceptable for the demo | made overnight — needs review |
+
+**Lane B (metrics + scoring)**
+
+| # | Decision | Alternatives considered | Reason | Status |
+|---|---|---|---|---|
+| B-1 | Observed metrics counted in Python with `classify_day` (same code as live data) | SQL `SUM(CASE ...)` | One definition of thresholds for history and live data | made overnight — needs review |
+| B-2 | `years_covered` = distinct calendar years in the window with any data | Full years only; days/365 | Simple; window years are full in practice (a partial year inside the window would lower averages) | made overnight — needs review |
+| B-3 | `count_stat` divides by days where that column is not NULL | All rows of the year | Missing reading is unknown, not "no snow" | made overnight — needs review |
+| B-4 | Thresholds are inclusive (>= / <=) | Strict | Config says "at (or beyond)" | made overnight — needs review |
+| B-5 | Scores summed from unrounded parts, rounded once (shown contributions may differ by ~0.1) | Sum rounded parts | Avoids accumulated rounding error | made overnight — needs review |
+| B-6 | `top_drivers` = top 2 hazards (stable order on ties); missing metric = 0; hub without county FIPS still scored on weather only | Exclude | Robust and simple | made overnight — needs review |
+| B-7 | `rank` region filter is exact/case-sensitive (tools must pass the enum value) | Case-insensitive | Region is a fixed enum in the schema | made overnight — needs review |
