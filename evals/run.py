@@ -247,14 +247,14 @@ def run_case(case: dict) -> list[dict]:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--case", help="run only this case id")
+    parser.add_argument("--case", help="run only these case ids (comma-separated)")
     parser.add_argument("--repeats", type=int, default=1, help="run each case N times (LLM output varies)")
     parser.add_argument("--live", action="store_true", help="live tools call the real API (no replay)")
     args = parser.parse_args()
 
     cases = json.loads((ROOT / "evals" / "cases.json").read_text(encoding="utf-8"))["cases"]
     if args.case:
-        cases = [c for c in cases if c["id"] == args.case]
+        cases = [c for c in cases if c["id"] in args.case.split(",")]
 
     rows = []
     for rep in range(args.repeats):

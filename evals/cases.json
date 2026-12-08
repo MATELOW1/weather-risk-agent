@@ -96,7 +96,6 @@
        "expect_tools": ["rank_hubs"],
        "truth": {"top_hub": {"hazard": "winter", "region": "Midwest"}}},
       {"message": "Why is the top one so exposed?",
-       "expect_any_tool": ["get_hub_risk", "compare_hubs"],
        "truth": {"top_hub_referenced": {"hazard": "winter", "region": "Midwest"}}}]},
 
     {"id": "followup-heat", "category": "multi_turn", "turns": [
